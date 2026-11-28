@@ -145,7 +145,9 @@ def test_slow_hike_keeps_its_distance_without_a_pace():
     assert act.distance_km == 4.0 and act.detail == ""
 
 
-@pytest.mark.parametrize("sport, detail", [("Swim", "2.4 km/h"), ("Rowing", "2.4 km/h"), ("GravelRide", "2.4 km/h")])
+@pytest.mark.parametrize("sport, detail", [(sport, "2.4 km/h") for sport in (
+    "Swim", "Rowing", "GravelRide", "EMountainBikeRide", "Wheelchair", "Sail", "Windsurf", "Kitesurf",
+    "Skateboard")])
 def test_other_distance_sports_keep_distance_and_speed(sport, detail):
     act = one(sport, 1200, 1800)
     assert act.distance_km == 1.2 and act.detail == detail
@@ -164,6 +166,12 @@ def test_private_activities_are_skipped():
 def test_drives_logged_as_rides_are_skipped(drive):
     # Laps pressed in the car for open-radars-manaus get saved as rides.
     act, _ = fetch([dict(FIXTURE[0], **drive), FIXTURE[1]])
+    assert act.title == "Morning Run"
+
+
+def test_drive_logged_as_an_e_mountain_bike_ride_is_skipped():
+    drive = dict(FIXTURE[0], sport_type="EMountainBikeRide", distance=9658.4, moving_time=1019)
+    act, _ = fetch([drive, FIXTURE[1]])
     assert act.title == "Morning Run"
 
 

@@ -16,7 +16,7 @@ TOKEN_URL = "https://www.strava.com/oauth/token"
 ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities?per_page=10"
 ACTIVITY_URL = "https://www.strava.com/api/v3/activities"
 EMOJI = {
-    "Ride": "🚴", "MountainBikeRide": "🚵", "GravelRide": "🚴", "EBikeRide": "🚴", "VirtualRide": "🚴",
+    "Ride": "🚴", "MountainBikeRide": "🚵", "GravelRide": "🚴", "EBikeRide": "🚴", "EMountainBikeRide": "🚵", "VirtualRide": "🚴",
     "Run": "🏃", "TrailRun": "🏃", "VirtualRun": "🏃", "Walk": "🚶", "Hike": "🥾", "Swim": "🏊",
     "WeightTraining": "🏋️", "Workout": "💪", "Crossfit": "💪", "Yoga": "🧘", "Rowing": "🚣",
     "Volleyball": "🏐", "Soccer": "⚽", "Tennis": "🎾",
@@ -24,14 +24,14 @@ EMOJI = {
 # Sports Strava shows as a pace rather than a speed.
 PACE = {"Run", "TrailRun", "VirtualRun", "Walk", "Hike"}
 # Outdoor rides above either speed were in the car; my bike rides average 9-14 km/h, top 50.
-RIDES = {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide"}
+RIDES = {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide", "EMountainBikeRide"}
 DRIVE_AVERAGE_KMH, DRIVE_TOP_KMH = 30, 60
 # Sports where the distance says something. Anywhere else (volleyball, weights) it is the watch counting
 # steps around a court, so only the time is shown.
 DISTANCE = PACE | RIDES | {
     "VirtualRide", "Handcycle", "Velomobile", "Swim", "Rowing", "VirtualRow", "Kayaking", "Canoeing",
     "StandUpPaddling", "InlineSkate", "IceSkate", "RollerSki", "NordicSki", "BackcountrySki", "AlpineSki",
-    "Snowboard", "Snowshoe",
+    "Snowboard", "Snowshoe", "Wheelchair", "Sail", "Windsurf", "Kitesurf", "Skateboard",
 }
 # Slower on foot than walking, a "run" or "walk" is mostly standing still: only the time is shown. A hike
 # keeps its distance (climbing is that slow) but gets no pace.

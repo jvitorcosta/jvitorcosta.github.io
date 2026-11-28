@@ -103,7 +103,7 @@ Read with my own Strava API app (setup in [deploy.md](deploy.md)), scope `activi
 1. Trade the refresh token for an access token (`POST /oauth/token`).
 2. List my latest 10 activities (`GET /athlete/activities?per_page=10`).
 3. Take the first one that is not private ("only me") and not a car trip saved as a ride. An
-   outdoor ride (Ride, MountainBikeRide, GravelRide, EBikeRide; not VirtualRide) counts as a car trip when it averages over 30 km/h or tops 60 km/h; my real bike rides
+   outdoor ride (Ride, MountainBikeRide, GravelRide, EBikeRide, EMountainBikeRide; not VirtualRide) counts as a car trip when it averages over 30 km/h or tops 60 km/h; my real bike rides
    are far below that.
 4. Fetch that activity on its own (`GET /activities/{id}`) for its PR count, because the list
    always says 0. That answer's `pr_count` was also seen lower than the app's (1 against 3), so
@@ -112,7 +112,8 @@ Read with my own Strava API app (setup in [deploy.md](deploy.md)), scope `activi
    just without PRs.
 
 The row shows: sport emoji, title, distance, moving time, pace (runs, walks, hikes) or speed (rides,
-swims, rowing and other distance sports), PR count, date and a **View on Strava** link. Only the time,
+swims, rowing, paddling, sailing, skating, snow and wheelchair
+activities), PR count, date and a **View on Strava** link. Only the time,
 with no distance, pace or speed, is shown for sports that are not about distance (volleyball,
 weights), for a run or walk averaging under 3 km/h, and for anything under 1 km/h. A hike under
 3 km/h keeps its distance but gets no pace. Never the map, start or end points, heart rate or any other health
