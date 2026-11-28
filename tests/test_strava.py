@@ -103,16 +103,54 @@ def test_run_with_almost_no_distance_shows_only_time(meters):
     assert act.distance_km is None and act.detail == ""
 
 
-@pytest.mark.parametrize("meters, seconds, detail", [
-    (500, 1278, ""),  # 1.4 km/h: the morning "run" that showed "42:35 /km"
-    (999, 1200, ""),  # just under 3 km/h
-    (1000, 1200, "20:00 /km"),  # 3 km/h, a slow walk
+def one(sport, meters, seconds, **extra):
+    act, _ = fetch([{"id": 5, "name": "Activity", "sport_type": sport, "start_date_local": "2026-11-27T19:00:00Z",
+                     "distance": meters, "moving_time": seconds, **extra}])
+    return act
+
+
+@pytest.mark.parametrize("sport", ["Volleyball", "Soccer", "WeightTraining", "Tennis", "Workout"])
+def test_sport_that_is_not_about_distance_shows_only_time(sport):
+    # "Evening Volleyball · 4.4 km · 2.0 km/h" says nothing: the watch counted steps around a court.
+    act = one(sport, 4400, 7740)
+    assert act.distance_km is None and act.moving_min == 129 and act.detail == ""
+
+
+@pytest.mark.parametrize("sport, emoji", [("Volleyball", "🏐"), ("Soccer", "⚽"), ("Tennis", "🎾")])
+def test_ball_sports_have_their_own_emoji(sport, emoji):
+    assert one(sport, 4400, 7740).emoji == emoji
+
+
+def test_sport_that_is_not_about_distance_still_shows_prs():
+    assert one("Soccer", 4400, 3600, pr_count=2).detail == "2 PRs"
+
+
+@pytest.mark.parametrize("sport", ["Run", "TrailRun", "VirtualRun", "Walk"])
+def test_slower_than_walking_on_foot_shows_only_time(sport):
+    act = one(sport, 500, 1278)  # 1.4 km/h: the morning "run" that showed "0.5 km" and "42:35 /km"
+    assert act.distance_km is None and act.moving_min == 21 and act.detail == ""
+
+
+@pytest.mark.parametrize("meters, km, detail", [
+    (999, None, ""),  # just under 3 km/h
+    (1000, 1.0, "20:00 /km"),  # 3 km/h, a slow walk
 ])
-def test_pace_is_hidden_below_walking_speed(meters, seconds, detail):
-    act, _ = fetch([{"id": 5, "name": "Morning Run", "sport_type": "Run",
-                     "start_date_local": "2026-11-27T07:00:00Z", "distance": meters, "moving_time": seconds}])
-    assert act.detail == detail
-    assert act.distance_km == round(meters / 1000, 1)  # the distance itself stays
+def test_walking_speed_is_the_limit(meters, km, detail):
+    act = one("Walk", meters, 1200)
+    assert act.distance_km == km and act.detail == detail
+
+
+def test_slow_hike_keeps_its_distance_without_a_pace():
+    act = one("Hike", 4000, 7200)  # 2 km/h uphill is still 4 km walked
+    assert act.distance_km == 4.0 and act.detail == ""
+
+
+@pytest.mark.parametrize("sport, detail", [(sport, "2.4 km/h") for sport in (
+    "Swim", "Rowing", "GravelRide", "EMountainBikeRide", "Wheelchair", "Sail", "Windsurf", "Kitesurf",
+    "Skateboard")])
+def test_other_distance_sports_keep_distance_and_speed(sport, detail):
+    act = one(sport, 1200, 1800)
+    assert act.distance_km == 1.2 and act.detail == detail
 
 
 def test_private_activities_are_skipped():
@@ -128,6 +166,12 @@ def test_private_activities_are_skipped():
 def test_drives_logged_as_rides_are_skipped(drive):
     # Laps pressed in the car for open-radars-manaus get saved as rides.
     act, _ = fetch([dict(FIXTURE[0], **drive), FIXTURE[1]])
+    assert act.title == "Morning Run"
+
+
+def test_drive_logged_as_an_e_mountain_bike_ride_is_skipped():
+    drive = dict(FIXTURE[0], sport_type="EMountainBikeRide", distance=9658.4, moving_time=1019)
+    act, _ = fetch([drive, FIXTURE[1]])
     assert act.title == "Morning Run"
 
 
