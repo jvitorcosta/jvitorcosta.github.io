@@ -40,6 +40,13 @@
   },
   "repos": [
     {
+      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
+      "homepage": "https://forecast-error-analysis.streamlit.app",
+      "name": "timeseries-analysis-streamlit",
+      "pushed": "2026-11-28T13:42:58Z",
+      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
+    },
+    {
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
@@ -80,13 +87,6 @@
       "name": "or-solver-streamlit",
       "pushed": "2026-11-17T09:56:19Z",
       "url": "https://github.com/jvitorcosta/or-solver-streamlit"
-    },
-    {
-      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
-      "homepage": "https://forecast-error-analysis.streamlit.app",
-      "name": "timeseries-analysis-streamlit",
-      "pushed": "2026-11-14T13:44:22Z",
-      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
     },
     {
       "description": "Ask questions about me: a FastAPI service that answers with a local LLM (Ollama), grounded only in my CV",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "The Weeknd",
-    "cover": "https://i.scdn.co/image/ab67616d00001e024ab2520c2c77a1d66b9ee21d",
-    "playing": true,
-    "title": "Out of Time",
-    "url": "https://open.spotify.com/track/2SLwbpExuoBDZBpjfefCtV"
+    "artist": "Vulgo FK",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d7e6ac3704f854f9912b345e",
+    "playing": false,
+    "title": "TÁ TARDE",
+    "url": "https://open.spotify.com/track/0dyJ7rDk995cRo1ktfVmkP"
   },
   "updated": {
     "activity": "2026-11-28",
