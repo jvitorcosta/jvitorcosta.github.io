@@ -19,13 +19,22 @@ EMOJI = {
     "Ride": "🚴", "MountainBikeRide": "🚵", "GravelRide": "🚴", "EBikeRide": "🚴", "VirtualRide": "🚴",
     "Run": "🏃", "TrailRun": "🏃", "VirtualRun": "🏃", "Walk": "🚶", "Hike": "🥾", "Swim": "🏊",
     "WeightTraining": "🏋️", "Workout": "💪", "Crossfit": "💪", "Yoga": "🧘", "Rowing": "🚣",
+    "Volleyball": "🏐", "Soccer": "⚽", "Tennis": "🎾",
 }
 # Sports Strava shows as a pace rather than a speed.
 PACE = {"Run", "TrailRun", "VirtualRun", "Walk", "Hike"}
 # Outdoor rides above either speed were in the car; my bike rides average 9-14 km/h, top 50.
 RIDES = {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide"}
 DRIVE_AVERAGE_KMH, DRIVE_TOP_KMH = 30, 60
-# A pace slower than walking ("42:35 /km") says nothing, so none is shown below this average.
+# Sports where the distance says something. Anywhere else (volleyball, weights) it is the watch counting
+# steps around a court, so only the time is shown.
+DISTANCE = PACE | RIDES | {
+    "VirtualRide", "Handcycle", "Velomobile", "Swim", "Rowing", "VirtualRow", "Kayaking", "Canoeing",
+    "StandUpPaddling", "InlineSkate", "IceSkate", "RollerSki", "NordicSki", "BackcountrySki", "AlpineSki",
+    "Snowboard", "Snowshoe",
+}
+# Slower on foot than walking, a "run" or "walk" is mostly standing still: only the time is shown. A hike
+# keeps its distance (climbing is that slow) but gets no pace.
 WALK_KMH = 3
 
 
@@ -77,12 +86,14 @@ def _row(a: dict) -> Activity:
     meters, seconds = float(a.get("distance") or 0), int(a.get("moving_time") or 0)
     # Slower than 1 km/h is GPS noise (GPS off, indoors): no distance, so no pace or speed from it.
     crawl = seconds > 0 and meters / seconds * 3.6 < 1
-    km = 0 if crawl else round(meters / 1000, 1)
+    slow = sport in PACE and meters * 3.6 < WALK_KMH * seconds
+    timed = crawl or sport not in DISTANCE or (slow and sport != "Hike")
+    km = 0 if timed else round(meters / 1000, 1)
     detail = []
     if km > 0 and seconds > 0:
         if sport not in PACE:
             detail.append(f"{meters / seconds * 3.6:.1f} km/h")
-        elif meters * 3.6 >= WALK_KMH * seconds:
+        elif not slow:
             per_km = round(seconds / (meters / 1000))
             detail.append(f"{per_km // 60}:{per_km % 60:02d} /km")
     prs = int(a.get("pr_count") or 0)
