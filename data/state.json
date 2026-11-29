@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "detail": "",
     "distance_km": null,
     "emoji": "🏐",
-    "moving_min": 129,
+    "moving_min": 56,
     "sport": "Volleyball",
-    "title": "Evening Volleyball",
-    "url": "https://www.strava.com/activities/21148964249"
+    "title": "Afternoon Volleyball",
+    "url": "https://www.strava.com/activities/21158779220"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -43,7 +43,7 @@
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-11-28T17:56:50Z",
+      "pushed": "2026-11-28T18:46:13Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
     },
     {
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "BUDAH",
-    "cover": "https://i.scdn.co/image/ab67616d00001e022bd929e3adf5088f747c52ea",
-    "playing": true,
-    "title": "Púrpura",
-    "url": "https://open.spotify.com/track/6LnTLKEM1mj9fHNFYYH5qT"
+    "artist": "Chris Brown",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0239509cc5eadf803928f2f167",
+    "playing": false,
+    "title": "With You",
+    "url": "https://open.spotify.com/track/5Lgcn7u07bHuqbOtXkN62u"
   },
   "updated": {
-    "activity": "2026-11-28",
-    "anime": "2026-11-28",
-    "book": "2026-11-28",
-    "film": "2026-11-28",
-    "repos": "2026-11-28",
-    "song": "2026-11-28"
+    "activity": "2026-11-29",
+    "anime": "2026-11-29",
+    "book": "2026-11-29",
+    "film": "2026-11-29",
+    "repos": "2026-11-29",
+    "song": "2026-11-29"
   }
 }
