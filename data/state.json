@@ -43,7 +43,7 @@
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-11-28T18:46:13Z",
+      "pushed": "2026-11-29T22:12:22Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
     },
     {
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Lostalgia",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02a587b34807d927b0c6c721a9",
+    "artist": "Aventura",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02e1afa83bd73aa80c0ff0ee34",
     "playing": false,
-    "title": "Esqueça - Ao Vivo",
-    "url": "https://open.spotify.com/track/73LJudGeITuYN7JmLLLvLn"
+    "title": "Obsesion",
+    "url": "https://open.spotify.com/track/65H6t1WQBim6q93yM8fEwn"
   },
   "updated": {
     "activity": "2026-11-29",
