@@ -29,13 +29,13 @@
     "url": "https://www.goodreads.com/book/show/41721428-can-t-hurt-me"
   },
   "film": {
-    "liked": true,
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/0/2/2/8/1170228-i-play-rocky-0-230-0-345-crop.jpg?v=d568ec1f72",
-    "rating": 5.0,
-    "review": "Um filme sobre luta, that happens to be a boxing movie",
-    "title": "I Play Rocky",
-    "url": "https://letterboxd.com/zubu/film/i-play-rocky/",
-    "watched": "2026-11-24",
+    "liked": false,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-230-0-345-crop.jpg?v=91001efc76",
+    "rating": 3.0,
+    "review": "a namorada do malandro só fez besteira o filme todo +1 estrela por ter matado ela",
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "url": "https://letterboxd.com/zubu/film/the-hunger-games-sunrise-on-the-reaping/",
+    "watched": "2026-11-30",
     "year": "2026"
   },
   "repos": [
@@ -43,7 +43,7 @@
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-11-30T00:53:16Z",
+      "pushed": "2026-11-30T19:56:56Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
     },
     {
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Kavinsky",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02d54c7c424d1b095611771530",
+    "artist": "Djonga",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02a76808aeebe1d33acd737530",
     "playing": true,
-    "title": "Zenith",
-    "url": "https://open.spotify.com/track/0qKX14YZHptDWiEN0CgxGz"
+    "title": "até sua alma",
+    "url": "https://open.spotify.com/track/7CW1spLNtlpsLXpxpZu78C"
   },
   "updated": {
     "activity": "2026-11-30",
