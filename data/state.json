@@ -43,8 +43,15 @@
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-12-01T19:51:15Z",
+      "pushed": "2026-12-02T18:40:50Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
+    },
+    {
+      "description": "",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-02T17:24:18Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
@@ -59,13 +66,6 @@
       "name": "timeseries-analysis-streamlit",
       "pushed": "2026-11-28T13:42:58Z",
       "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
-    },
-    {
-      "description": "",
-      "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-11-27T16:42:05Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "Copier template for new Python projects: uv, Ruff, strict mypy, pytest, pre-commit, CI on three OSes and a full Claude Code setup",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Nagalli",
-    "cover": "https://i.scdn.co/image/ab67616d00001e024b5ceb2515a32f3115323ae8",
-    "playing": true,
-    "title": "CONFISSÕES PT1",
-    "url": "https://open.spotify.com/track/4OMSfAavn8k6HxZ0HwVtV1"
+    "artist": "Ivete Sangalo",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02bfa954a22e5010c4ae0a5c19",
+    "playing": false,
+    "title": "Deixo - Ao Vivo",
+    "url": "https://open.spotify.com/track/2Dy5jQWeUq63l0DFMjk5qR"
   },
   "updated": {
     "activity": "2026-12-02",
