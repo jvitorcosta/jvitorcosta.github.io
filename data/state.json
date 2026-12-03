@@ -43,14 +43,14 @@
       "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-12-02T18:40:50Z",
+      "pushed": "2026-12-03T17:21:38Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
     },
     {
       "description": "",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-02T17:24:18Z",
+      "pushed": "2026-12-03T15:00:35Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Ivete Sangalo",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02bfa954a22e5010c4ae0a5c19",
+    "artist": "Muni Long",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d424d6448da5d51e00f6fda7",
     "playing": false,
-    "title": "Deixo - Ao Vivo",
-    "url": "https://open.spotify.com/track/2Dy5jQWeUq63l0DFMjk5qR"
+    "title": "Hrs & Hrs",
+    "url": "https://open.spotify.com/track/3ncmoWTwJgx63LwMTyBCXf"
   },
   "updated": {
-    "activity": "2026-12-02",
-    "anime": "2026-12-02",
-    "book": "2026-12-02",
-    "film": "2026-12-02",
-    "repos": "2026-12-02",
-    "song": "2026-12-02"
+    "activity": "2026-12-03",
+    "anime": "2026-12-03",
+    "book": "2026-12-03",
+    "film": "2026-12-03",
+    "repos": "2026-12-03",
+    "song": "2026-12-03"
   }
 }
