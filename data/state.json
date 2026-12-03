@@ -40,18 +40,32 @@
   },
   "repos": [
     {
-      "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
-      "homepage": "",
-      "name": "car-cyberdeck",
-      "pushed": "2026-12-03T17:21:38Z",
-      "url": "https://github.com/jvitorcosta/car-cyberdeck"
-    },
-    {
       "description": "",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-03T15:00:35Z",
+      "pushed": "2026-12-03T20:52:36Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
+    },
+    {
+      "description": "Ask questions about me: a FastAPI service that answers with a local LLM (Ollama), grounded only in my CV",
+      "homepage": "",
+      "name": "ask-vitor",
+      "pushed": "2026-12-03T20:52:12Z",
+      "url": "https://github.com/jvitorcosta/ask-vitor"
+    },
+    {
+      "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
+      "homepage": "",
+      "name": "car-can-lab",
+      "pushed": "2026-12-03T20:51:48Z",
+      "url": "https://github.com/jvitorcosta/car-can-lab"
+    },
+    {
+      "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
+      "homepage": "",
+      "name": "car-cyberdeck",
+      "pushed": "2026-12-03T20:27:17Z",
+      "url": "https://github.com/jvitorcosta/car-cyberdeck"
     },
     {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
@@ -89,13 +103,6 @@
       "url": "https://github.com/jvitorcosta/garmin-watchfaces"
     },
     {
-      "description": "Ask questions about me: a FastAPI service that answers with a local LLM (Ollama), grounded only in my CV",
-      "homepage": "",
-      "name": "ask-vitor",
-      "pushed": "2026-11-14T08:20:37Z",
-      "url": "https://github.com/jvitorcosta/ask-vitor"
-    },
-    {
       "description": "Open, human-verified data on fixed traffic-enforcement cameras in Manaus, Brazil",
       "homepage": "",
       "name": "open-radars-manaus",
@@ -131,13 +138,6 @@
       "url": "https://github.com/jvitorcosta/operations-research-ortools"
     },
     {
-      "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
-      "homepage": "",
-      "name": "car-can-lab",
-      "pushed": "2026-11-05T22:16:35Z",
-      "url": "https://github.com/jvitorcosta/car-can-lab"
-    },
-    {
       "description": "Unofficial tools to talk to the Haylou RT smartwatch over Bluetooth and build and preview custom watch faces",
       "homepage": "",
       "name": "haylou-rt-tools",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Muni Long",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02d424d6448da5d51e00f6fda7",
+    "artist": "BUDAH",
+    "cover": "https://i.scdn.co/image/ab67616d00001e022bd929e3adf5088f747c52ea",
     "playing": false,
-    "title": "Hrs & Hrs",
-    "url": "https://open.spotify.com/track/3ncmoWTwJgx63LwMTyBCXf"
+    "title": "Púrpura",
+    "url": "https://open.spotify.com/track/6LnTLKEM1mj9fHNFYYH5qT"
   },
   "updated": {
     "activity": "2026-12-03",
