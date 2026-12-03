@@ -29,7 +29,7 @@
     {
       "heading": "Data platform",
       "items": [
-        "Reduced landing time for critical Lending core policy datasets by 34 hours and improved model feature freshness by 2 days by reordering ETL execution, pushing filters earlier in the Scala/Spark DAG and applying time-based partitioning.",
+        "Reduced landing time for critical Lending core policy datasets by 34 hours, making model features over a day fresher, by reordering ETL execution, pushing filters earlier in the Scala/Spark DAG and applying time-based partitioning.",
         "Co-developed a Scala data transformation framework with segment, metric and aggregation catalogs and a shared API, centralizing Lending business definitions, and automated .jar deployment to Databricks clusters with GitHub Actions.",
         "Led data governance initiatives for Lending, including the subdomain migration, SCR monitoring infrastructure and credit metrics catalog consolidation, moving 100% of the team onto the new infrastructure.",
         "Implemented data validation and monitoring pipelines that kept lending data reliable across systems.",
