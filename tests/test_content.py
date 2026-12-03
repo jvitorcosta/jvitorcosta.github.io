@@ -13,14 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_loads_starting_party_in_order():
     content = load_content(ROOT)
     assert [(m.repo, m.tag) for m in content.party] == [
-        ("car-cyberdeck", "DAILY"),
+        ("car-cyberdeck", "CAR"),
         ("or-solver-streamlit", "THESIS"),
         ("garmin-watchfaces", "WRIST"),
         ("open-radars-manaus", "CITY"),
     ]
     first = content.party[0]
     assert first.name["en"] == "Car Cyberdeck"
-    assert first.blurb["en"] == "My car's cyberdeck: lights by touch, voice or watch, synced to the music"
+    assert first.blurb["en"] == "My car's cyberdeck: live engine gauges, lights by watch, the song on screen"
     assert set(first.name) == set(first.blurb) == {"en", "pt"}
 
 

@@ -6,13 +6,13 @@
 
 [[member]]
 repo = "car-cyberdeck"
-tag = "DAILY"
+tag = "CAR"
 picture = "assets/party/car-cyberdeck.jpg"
 emoji = "🚗"
 name_en = "Car Cyberdeck"
 name_pt = "Car Cyberdeck"
-blurb_en = "My car's cyberdeck: lights by touch, voice or watch, synced to the music"
-blurb_pt = "O cyberdeck do meu carro: luzes por toque, voz ou relógio, no ritmo da música"
+blurb_en = "My car's cyberdeck: live engine gauges, lights by watch, the song on screen"
+blurb_pt = "O cyberdeck do meu carro: painel do motor ao vivo, luzes no relógio, música na tela"
 
 [[member]]
 repo = "or-solver-streamlit"
@@ -31,8 +31,8 @@ tag = "WRIST"
 picture = "https://raw.githubusercontent.com/jvitorcosta/garmin-watchfaces/HEAD/docs/images/pokeface-fr255.jpg"
 name_en = "Watch faces"
 name_pt = "Mostradores"
-blurb_en = "Faces I code for my Garmin"
-blurb_pt = "Mostradores que eu programo pro Garmin"
+blurb_en = "Faces and a volleyball scoreboard I code for my Garmin"
+blurb_pt = "Mostradores e um placar de vôlei que eu programo pro Garmin"
 
 [[member]]
 repo = "open-radars-manaus"

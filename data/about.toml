@@ -181,4 +181,4 @@ text = "SolvedOR is Vitor's bachelor thesis project, a Streamlit app that teache
 [[fact]]
 id = "cv.project.car-cyberdeck"
 source = "CV · Projects"
-text = "Car Cyberdeck (2026) is Vitor's open-source firmware for two ESP32 touchscreens and a Garmin watch app: one deck shows Spotify as a Pokémon battle with synced lyrics, the other controls the car's LED lights by touch, Siri, an Xbox pad or the watch."
+text = "Car Cyberdeck (2026) is Vitor's open-source car-tech project for his Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over a Bluetooth OBD-II adapter (speed, RPM, fuel use and range), drive the car's LED lights by touch, voice, a PS3 pad or the watch, and show Spotify as a Pokémon battle with synced lyrics."
