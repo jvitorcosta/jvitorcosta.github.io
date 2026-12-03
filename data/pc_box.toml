@@ -39,6 +39,14 @@ en = "solves textbook maths problems right in your browser"
 pt = "resolve problemas de matemática de livro no navegador"
 case = "solvedor"
 
+[curriculum-vitae]
+title_en = "Resume as code"
+title_pt = "Currículo como código"
+tag = "tool"
+en = "my resume kept like software: one source, tested builds"
+pt = "meu currículo feito como software: uma fonte, com testes"
+case = "resume-as-code"
+
 [python-uv-claude-template]
 title_en = "Project starter kit"
 title_pt = "Kit inicial de projeto"
