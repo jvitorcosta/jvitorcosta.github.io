@@ -43,7 +43,7 @@
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-03T21:17:00Z",
+      "pushed": "2026-12-04T14:40:05Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Kenji Kawai",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02303acd45419ece4154612d69",
+    "artist": "SOJA",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02af958b54858f39d7280d3ded",
     "playing": true,
-    "title": "Utai IV: Reawakening",
-    "url": "https://open.spotify.com/track/2aOT7WhCfzhQmoTCH3R3Fq"
+    "title": "She Still Loves Me",
+    "url": "https://open.spotify.com/track/6gntraaAtxPLRaYQ2me9mo"
   },
   "updated": {
     "activity": "2026-12-04",
