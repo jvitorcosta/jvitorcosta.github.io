@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Dawid Podsiadło",
-    "cover": "https://i.scdn.co/image/ab67616d00001e024cbc82ffc53e6d7707c2bd7b",
-    "playing": false,
-    "title": "Let You Down",
-    "url": "https://open.spotify.com/track/1qpGMJi0ippCaMUOs7cz2q"
+    "artist": "Kenji Kawai",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02303acd45419ece4154612d69",
+    "playing": true,
+    "title": "Utai IV: Reawakening",
+    "url": "https://open.spotify.com/track/2aOT7WhCfzhQmoTCH3R3Fq"
   },
   "updated": {
     "activity": "2026-12-04",
