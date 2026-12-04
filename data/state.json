@@ -40,28 +40,28 @@
   },
   "repos": [
     {
-      "description": "",
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-03T20:52:36Z",
+      "pushed": "2026-12-03T21:17:00Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
-      "description": "Ask questions about me: a FastAPI service that answers with a local LLM (Ollama), grounded only in my CV",
+      "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
       "homepage": "",
       "name": "ask-vitor",
-      "pushed": "2026-12-03T20:52:12Z",
+      "pushed": "2026-12-03T21:09:22Z",
       "url": "https://github.com/jvitorcosta/ask-vitor"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
       "homepage": "",
       "name": "car-can-lab",
-      "pushed": "2026-12-03T20:51:48Z",
+      "pushed": "2026-12-03T21:07:41Z",
       "url": "https://github.com/jvitorcosta/car-can-lab"
     },
     {
-      "description": "A car cyberdeck: ESP32 touchscreens and a Garmin watch app that control the car's inside and outside LED lights by touch, gamepad, voice or watch, synced to Spotify",
+      "description": "Car tech for my Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over Bluetooth OBD-II (gauges, fuel use, range), drive the car's LED lights by touch, voice, gamepad or watch, and show Spotify as a Pokémon battle with synced lyrics",
       "homepage": "",
       "name": "car-cyberdeck",
       "pushed": "2026-12-03T20:27:17Z",
@@ -96,7 +96,7 @@
       "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
     },
     {
-      "description": "Connect IQ watch faces for my Garmin Forerunner 255: a Pokémon Emerald battle scene and a planet of the day",
+      "description": "My Connect IQ apps for the Garmin Forerunner 255: a Pokémon Emerald battle face, a planet-of-the-day face and a volleyball scoreboard",
       "homepage": "",
       "name": "garmin-watchfaces",
       "pushed": "2026-11-25T18:25:25Z",
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "BUDAH",
-    "cover": "https://i.scdn.co/image/ab67616d00001e022bd929e3adf5088f747c52ea",
+    "artist": "Dawid Podsiadło",
+    "cover": "https://i.scdn.co/image/ab67616d00001e024cbc82ffc53e6d7707c2bd7b",
     "playing": false,
-    "title": "Púrpura",
-    "url": "https://open.spotify.com/track/6LnTLKEM1mj9fHNFYYH5qT"
+    "title": "Let You Down",
+    "url": "https://open.spotify.com/track/1qpGMJi0ippCaMUOs7cz2q"
   },
   "updated": {
-    "activity": "2026-12-03",
-    "anime": "2026-12-03",
-    "book": "2026-12-03",
-    "film": "2026-12-03",
-    "repos": "2026-12-03",
-    "song": "2026-12-03"
+    "activity": "2026-12-04",
+    "anime": "2026-12-04",
+    "book": "2026-12-04",
+    "film": "2026-12-04",
+    "repos": "2026-12-04",
+    "song": "2026-12-04"
   }
 }
