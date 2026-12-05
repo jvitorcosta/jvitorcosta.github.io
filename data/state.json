@@ -40,18 +40,18 @@
   },
   "repos": [
     {
+      "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
+      "homepage": "",
+      "name": "ask-vitor",
+      "pushed": "2026-12-05T16:30:20Z",
+      "url": "https://github.com/jvitorcosta/ask-vitor"
+    },
+    {
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
       "pushed": "2026-12-04T14:40:05Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
-    },
-    {
-      "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
-      "homepage": "",
-      "name": "ask-vitor",
-      "pushed": "2026-12-03T21:09:22Z",
-      "url": "https://github.com/jvitorcosta/ask-vitor"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Ivete Sangalo",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02bfa954a22e5010c4ae0a5c19",
+    "artist": "Don Toliver",
+    "cover": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
     "playing": true,
-    "title": "Deixo - Ao Vivo",
-    "url": "https://open.spotify.com/track/2Dy5jQWeUq63l0DFMjk5qR"
+    "title": "War Hero",
+    "url": "https://open.spotify.com/track/6uDf5J5aa16WNSxFEVqH2E"
   },
   "updated": {
     "activity": "2026-12-05",
