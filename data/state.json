@@ -40,6 +40,20 @@
   },
   "repos": [
     {
+      "description": "Car tech for my Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over Bluetooth OBD-II (gauges, fuel use, range), drive the car's LED lights by touch, voice, gamepad or watch, and show Spotify as a Pokémon battle with synced lyrics",
+      "homepage": "",
+      "name": "car-cyberdeck",
+      "pushed": "2026-12-06T22:18:42Z",
+      "url": "https://github.com/jvitorcosta/car-cyberdeck"
+    },
+    {
+      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
+      "homepage": "https://forecast-error-analysis.streamlit.app",
+      "name": "timeseries-analysis-streamlit",
+      "pushed": "2026-12-06T21:54:31Z",
+      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
+    },
+    {
       "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
       "homepage": "",
       "name": "ask-vitor",
@@ -61,25 +75,11 @@
       "url": "https://github.com/jvitorcosta/car-can-lab"
     },
     {
-      "description": "Car tech for my Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over Bluetooth OBD-II (gauges, fuel use, range), drive the car's LED lights by touch, voice, gamepad or watch, and show Spotify as a Pokémon battle with synced lyrics",
-      "homepage": "",
-      "name": "car-cyberdeck",
-      "pushed": "2026-12-03T20:27:17Z",
-      "url": "https://github.com/jvitorcosta/car-cyberdeck"
-    },
-    {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
       "homepage": "https://solvedor.streamlit.app",
       "name": "or-solver-streamlit",
       "pushed": "2026-12-01T10:24:40Z",
       "url": "https://github.com/jvitorcosta/or-solver-streamlit"
-    },
-    {
-      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
-      "homepage": "https://forecast-error-analysis.streamlit.app",
-      "name": "timeseries-analysis-streamlit",
-      "pushed": "2026-11-28T13:42:58Z",
-      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
     },
     {
       "description": "Copier template for new Python projects: uv, Ruff, strict mypy, pytest, pre-commit, CI on three OSes and a full Claude Code setup",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "The Weeknd",
-    "cover": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
-    "playing": false,
-    "title": "In Your Eyes",
-    "url": "https://open.spotify.com/track/7szuecWAPwGoV1e5vGu8tl"
+    "artist": "Don Toliver",
+    "cover": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
+    "playing": true,
+    "title": "Are You In Love?",
+    "url": "https://open.spotify.com/track/1QsqM8jQcsPzR7exOTKFkw"
   },
   "updated": {
     "activity": "2026-12-06",
