@@ -43,7 +43,7 @@
       "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
       "homepage": "",
       "name": "ask-vitor",
-      "pushed": "2026-12-05T16:30:20Z",
+      "pushed": "2026-12-05T16:46:19Z",
       "url": "https://github.com/jvitorcosta/ask-vitor"
     },
     {
@@ -154,17 +154,17 @@
   ],
   "song": {
     "artist": "Don Toliver",
-    "cover": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
-    "playing": true,
-    "title": "War Hero",
-    "url": "https://open.spotify.com/track/6uDf5J5aa16WNSxFEVqH2E"
+    "cover": "https://i.scdn.co/image/ab67616d00001e02307323fa550564b0201b1d76",
+    "playing": false,
+    "title": "No Pole",
+    "url": "https://open.spotify.com/track/0eaVIYo2zeOaGJeqZ5TwYz"
   },
   "updated": {
-    "activity": "2026-12-05",
-    "anime": "2026-12-05",
-    "book": "2026-12-05",
-    "film": "2026-12-05",
-    "repos": "2026-12-05",
-    "song": "2026-12-05"
+    "activity": "2026-12-06",
+    "anime": "2026-12-06",
+    "book": "2026-12-06",
+    "film": "2026-12-06",
+    "repos": "2026-12-06",
+    "song": "2026-12-06"
   }
 }
