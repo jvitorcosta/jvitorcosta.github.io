@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Metro Boomin",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02c4fee55d7b51479627c31f89",
-    "playing": true,
-    "title": "Trance (with Travis Scott & Young Thug)",
-    "url": "https://open.spotify.com/track/5wG3HvLhF6Y5KTGlK0IW3J"
+    "artist": "Chris Brown",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0239509cc5eadf803928f2f167",
+    "playing": false,
+    "title": "With You",
+    "url": "https://open.spotify.com/track/5Lgcn7u07bHuqbOtXkN62u"
   },
   "updated": {
     "activity": "2026-12-07",
