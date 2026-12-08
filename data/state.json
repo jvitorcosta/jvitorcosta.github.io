@@ -40,6 +40,13 @@
   },
   "repos": [
     {
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-08T18:30:25Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
+    },
+    {
       "description": "Car tech for my Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over Bluetooth OBD-II (gauges, fuel use, range), drive the car's LED lights by touch, voice, gamepad or watch, and show Spotify as a Pokémon battle with synced lyrics",
       "homepage": "",
       "name": "car-cyberdeck",
@@ -73,13 +80,6 @@
       "name": "ask-vitor",
       "pushed": "2026-12-05T16:46:19Z",
       "url": "https://github.com/jvitorcosta/ask-vitor"
-    },
-    {
-      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
-      "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-12-04T14:40:05Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Hans Zimmer",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0281f04c407e0ec68e3dea6b2c",
+    "artist": "Ariana Grande",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02deec12a28d1e336c5052e9aa",
     "playing": false,
-    "title": "Day One (Interstellar Theme)",
-    "url": "https://open.spotify.com/track/4WmB04GBqS4xPMYN9dHgBw"
+    "title": "Love Me Harder",
+    "url": "https://open.spotify.com/track/5J4ZkQpzMUFojo1CtAZYpn"
   },
   "updated": {
     "activity": "2026-12-08",
