@@ -227,6 +227,17 @@
       });
     }
 
+    // A post can offer a live app (.embed): it loads only when asked, so a sleeping app greets nobody.
+    Array.prototype.forEach.call(document.querySelectorAll(".embed button"), function (b) {
+      b.addEventListener("click", function () {
+        var box = b.parentNode, frame = document.createElement("iframe");
+        frame.src = box.getAttribute("data-src");
+        frame.title = box.getAttribute("data-title");
+        box.textContent = "";
+        box.appendChild(frame);
+      });
+    });
+
     loadSpotify();
   }
 

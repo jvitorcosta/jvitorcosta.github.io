@@ -1,5 +1,9 @@
 """Blog posts: small markdown files in blog/posts/ turned into pages at blog/<slug>.html.
 
+A post may belong to a project (data/blog_projects.toml). The project's "intro" is the post whose
+file is named after it; the rest are "update" posts. <slug>.pt.md next to a post is its Portuguese
+text, shown when the page is switched to Portuguese.
+
 The converter handles only what a post needs and refuses everything else with the file and line,
 so a mistake shows up in the build, not on the page. Nothing in a post is ever passed through as
 HTML: all text is escaped, links and images must be http(s), mailto or site-relative.
@@ -16,19 +20,31 @@ from datetime import date
 from pathlib import Path
 
 from homepage import share
-from homepage.content import Content
+from homepage.content import Content, Project, load_projects
 from homepage.markup import ARROW, Page, content_version, esc, font_preloads, safe_url, versioned
 
 POSTS_DIR = "blog/posts"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
-LANES = ("post", "fragment")
+KINDS = ("intro", "update")
 WORDS_PER_MINUTE = 200
 REQUIRED = ("title", "date", "summary")
-OPTIONAL = ("updated", "lane", "tags", "cover", "cover_alt")
+OPTIONAL = ("updated", "project", "kind", "tags", "cover", "cover_alt", "role", "code", "demo", "embed", "pdf")
+TRANSLATED = ("title", "summary", "role", "cover_alt")  # what a .pt.md header may hold
 
 
 class BlogError(ValueError):
     """A post that cannot be built; the message starts with the file and line."""
+
+
+@dataclass(frozen=True)
+class Translation:
+    """The Portuguese text of a post; links, dates and pictures stay the English file's."""
+
+    title: str
+    summary: str
+    role: str
+    cover_alt: str
+    body: str  # HTML
 
 
 @dataclass(frozen=True)
@@ -37,13 +53,20 @@ class Post:
     title: str
     date: str  # ISO, YYYY-MM-DD
     updated: str  # ISO or ""
-    lane: str  # "post" or "fragment"
+    project: str  # a project id, or ""
+    kind: str  # "intro", "update", or "" without a project
     tags: tuple[str, ...]
     summary: str
     cover: str  # site-relative to blog/, or ""
     cover_alt: str
     body: str  # HTML
     words: int
+    role: str = ""  # one line under the title, such as "Side project, 2026"
+    code: str = ""  # the repository
+    demo: str = ""  # a live version
+    embed: str = ""  # an app the reader can run on the page
+    pdf: str = ""  # a file to download
+    pt: Translation | None = None
     share: str = ""  # its share image, relative to blog/, or ""
 
     @property
@@ -53,7 +76,8 @@ class Post:
 
 # ---------- the header ----------
 
-def _front_matter(text: str, where: str) -> tuple[dict[str, str], str, int]:
+def _front_matter(text: str, where: str, keys: tuple[str, ...] = REQUIRED + OPTIONAL
+                  ) -> tuple[dict[str, str], str, int]:
     """The `key: value` header between two --- lines, the body, and the body's first line number."""
     lines = text.replace("\r\n", "\n").split("\n")
     if not lines or lines[0].strip() != "---":
@@ -68,7 +92,7 @@ def _front_matter(text: str, where: str) -> tuple[dict[str, str], str, int]:
             continue
         key, sep, value = line.partition(":")
         key = key.strip()
-        if not sep or key not in REQUIRED + OPTIONAL:
+        if not sep or key not in keys:
             raise BlogError(f"{where}:{n}: unknown or malformed header line {line!r}")
         if key in fields:
             raise BlogError(f"{where}:{n}: {key} is set twice")
@@ -230,6 +254,24 @@ def _words(body: str) -> int:
     return len(re.findall(r"[\w'-]+", text))
 
 
+def _body(body: str, first_line: int, where: str, prefix: str = "") -> str:
+    """The body as HTML; `prefix` keeps heading ids apart when a page holds two languages."""
+    ids: set[str] = set()
+    html = "\n".join(_block(lines, n, where, ids) for n, lines in _blocks(body, first_line, where))
+    if not html:
+        raise BlogError(f"{where}: the post has no text")
+    return re.sub(r'<(h[23]) id="', rf'<\1 id="{prefix}', html) if prefix else html
+
+
+def parse_translation(text: str, where: str, post: Post) -> Translation:
+    fields, body, first_line = _front_matter(text, where, TRANSLATED)
+    for key in ("title", "summary"):
+        if not fields.get(key):
+            raise BlogError(f"{where}: the header needs {key}")
+    return Translation(fields["title"], fields["summary"], fields.get("role", post.role),
+                       fields.get("cover_alt", post.cover_alt), _body(body, first_line, where, "pt-"))
+
+
 def parse_post(text: str, slug: str, where: str = "") -> Post:
     """One post from its file text; raises BlogError with the file and line when it is not valid."""
     where = where or f"{POSTS_DIR}/{slug}.md"
@@ -241,22 +283,29 @@ def parse_post(text: str, slug: str, where: str = "") -> Post:
             raise BlogError(f"{where}: the header needs {key}")
     published = _iso(fields["date"], "date", where)
     updated = _iso(fields["updated"], "updated", where) if fields.get("updated") else ""
-    lane = fields.get("lane", "post")
-    if lane not in LANES:
-        raise BlogError(f"{where}: lane is post or fragment, not {lane!r}")
+    project = fields.get("project", "")
+    kind = fields.get("kind", "update" if project else "")
+    if project and not SLUG.fullmatch(project):
+        raise BlogError(f"{where}: project may only use a-z, 0-9 and -")
+    if kind and (kind not in KINDS or not project):
+        raise BlogError(f"{where}: kind is intro or update, and needs a project")
+    if kind == "intro" and slug != project:
+        raise BlogError(f"{where}: the intro of {project} is the file {project}.md")
+    for key in ("code", "demo", "embed"):
+        if fields.get(key) and not (safe_url(fields[key]) and fields[key].startswith("https://")):
+            raise BlogError(f"{where}: {key} must be an https:// address")
+    if fields.get("pdf") and not safe_url(fields["pdf"]):
+        raise BlogError(f"{where}: pdf must be http(s) or relative")
     cover, cover_alt = fields.get("cover", ""), fields.get("cover_alt", "")
     if cover:
         if not cover_alt:
             raise BlogError(f"{where}: a cover needs cover_alt")
         if not safe_url(cover) or cover.startswith(("/", "\\")) or ".." in cover.split("/"):
             raise BlogError(f"{where}: cover must be a relative path inside blog/")
-    ids: set[str] = set()
-    html = "\n".join(_block(lines, n, where, ids) for n, lines in _blocks(body, first_line, where))
-    if not html:
-        raise BlogError(f"{where}: the post has no text")
-    return Post(slug, fields["title"], published, updated, lane,
+    return Post(slug, fields["title"], published, updated, project, kind,
                 _tags(fields["tags"], where) if "tags" in fields else (),
-                fields["summary"], cover, cover_alt, html, _words(body))
+                fields["summary"], cover, cover_alt, _body(body, first_line, where), _words(body),
+                **{key: fields.get(key, "") for key in ("role", "code", "demo", "embed", "pdf")})
 
 
 def _share_image(root: Path, post: Post) -> str:
@@ -278,12 +327,25 @@ def load_posts(root: Path) -> list[Post]:
     like a source that fails: one bad file must not stop the whole site."""
     posts = []
     folder = Path(root) / POSTS_DIR
+    projects = {project.id for project in load_projects(Path(root))}
     for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        if path.name.endswith(".pt.md"):
+            continue
         try:
             post = parse_post(path.read_text(encoding="utf-8"), path.stem, f"{POSTS_DIR}/{path.name}")
-            posts.append(replace(post, share=_share_image(Path(root), post)))
+            if post.project and post.project not in projects:
+                raise BlogError(f"{POSTS_DIR}/{path.name}: unknown project {post.project!r}")
         except BlogError as exc:
             print(f"::warning::{exc}", file=sys.stderr)
+            continue
+        translated = path.with_name(f"{path.stem}.pt.md")
+        if translated.is_file():
+            try:  # a broken translation leaves the post in English, it does not remove it
+                pt = parse_translation(translated.read_text(encoding="utf-8"), f"{POSTS_DIR}/{translated.name}", post)
+                post = replace(post, pt=pt)
+            except BlogError as exc:
+                print(f"::warning::{exc}", file=sys.stderr)
+        posts.append(replace(post, share=_share_image(Path(root), post)))
     return sorted(posts, key=lambda post: (post.date, post.slug), reverse=True)
 
 
@@ -353,11 +415,23 @@ def _shell(c: Chrome, *, title: str, description: str, url: str, og_type: str, i
 """
 
 
-def _meta_line(p: Page, post: Post) -> str:
+def _text(post: Post, field: str) -> str:
+    """A field of the post in both languages, or its English shown on the Portuguese page too."""
+    english = getattr(post, field)
+    if post.pt:
+        return Page.both({"en": english, "pt": getattr(post.pt, field)})
+    return f'<span lang="en-US">{esc(english)}</span>'
+
+
+def _chip(inner: str) -> str:
+    return f'<span class="chip">{inner}</span>'
+
+
+def _meta_line(p: Page, post: Post, chips: str = "") -> str:
     published = f'<time datetime="{post.date}">{_long_date(p, post.date)}</time>'
     updated = (f' · <time datetime="{post.updated}">{p.t("blog_updated")} {_long_date(p, post.updated)}</time>'
                if post.updated and post.updated != post.date else "")
-    return f'<p class="meta">{published}{updated} · {p.t("blog_min", n=post.minutes)}</p>'
+    return f'<p class="meta">{chips}{published}{updated} · {p.t("blog_min", n=post.minutes)}</p>'
 
 
 def _json_ld(post: Post, site: str, image: str) -> str:
@@ -380,13 +454,59 @@ def _json_ld(post: Post, site: str, image: str) -> str:
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def render_post(content: Content, post: Post, c: Chrome) -> str:
+def _in_languages(post: Post, make) -> str:
+    """make(lang, text) once per language the post has; site.css shows the one the page is in."""
+    if not post.pt:
+        return make("en-US", post)
+    return make("en", post) + make("pt", post.pt)
+
+
+def _links(p: Page, post: Post) -> str:
+    """What the reader can try or download, above the text."""
+    buttons = "".join(f'<a class="btn" href="{esc(url)}">{p.t(key)}</a>'
+                      for url, key in ((post.demo, "blog_demo"), (post.pdf, "blog_pdf")) if url)
+    out = f'<p class="actions">{buttons}</p>' if buttons else ""
+    if post.embed:  # site.js loads the app only when asked: it may take a while to wake up
+        out += (f'<div class="embed" data-src="{esc(post.embed)}" data-title="{esc(post.title)}">'
+                f'<button type="button" class="btn">{p.t("blog_run")}</button>'
+                f'<small>{p.t("blog_run_help")}</small></div>')
+    return out
+
+
+def _more(p: Page, post: Post, project: Project, posts: list[Post]) -> str:
+    """Every post of the same project, newest first, with this one marked."""
+    rows = ""
+    for other in (x for x in posts if x.project == project.id):
+        title = _text(other, "title")
+        link = (f'<b aria-current="page">{title}</b>' if other.slug == post.slug
+                else f'<a href="{other.slug}.html">{title}</a>')
+        rows += (f'<li>{_chip(p.t("blog_kind_" + other.kind))} {link} '
+                 f'<time datetime="{other.date}">{_long_date(p, other.date)}</time></li>')
+    return (f'\n<section class="box post" id="more"><h2 class="gh">{p.t("blog_more")}</h2>'
+            f'<ul class="series">{rows}</ul></section>')
+
+
+def render_post(content: Content, post: Post, c: Chrome, posts: list[Post] | None = None) -> str:
     """The standalone page for one post."""
     p = Page(content)
+    project = next((x for x in content.projects if x.id == post.project), None)
+    crumb = f'<a href="../">{ARROW}{p.t("back_home")}</a> · <a href="./">{p.t("blog_all")}</a>'
+    chips = ""
+    if project:
+        name = p.both(project.name)
+        crumb += f' · {name}' if post.kind == "intro" else f' · <a href="{project.id}.html">{name}</a>'
+        chips = _chip(p.t("blog_kind_" + post.kind)) + " "
     tags = "".join(f"<li>{esc(t)}</li>" for t in post.tags)
     tag_list = f'<ul class="tags" aria-label="Tags">{tags}</ul>' if tags else ""
-    cover = (f'<figure class="cover"><img src="{esc(post.cover)}" alt="{esc(post.cover_alt)}"></figure>'
-             if post.cover else "")
+    role = f'<p class="meta">{_text(post, "role")}</p>' if post.role else ""
+
+    def figure(lang: str, text) -> str:
+        image = f'<figure class="cover"><img src="{esc(post.cover)}" alt="{esc(text.cover_alt)}"></figure>'
+        return f'<div lang="{lang}">{image}</div>' if post.pt else image
+
+    cover = _in_languages(post, figure) if post.cover else ""
+    body = _in_languages(post, lambda lang, text: f'<div class="prose" lang="{lang}">\n{text.body}\n</div>\n')
+    code = f'<p class="code-link"><a href="{esc(post.code)}">{p.t("blog_code")}</a></p>' if post.code else ""
     # The post's own card, else the home image; both are 1200 x 630.
     if post.share:
         image = f"{c.site}blog/{post.share}"
@@ -396,15 +516,17 @@ def render_post(content: Content, post: Post, c: Chrome) -> str:
         image_alt = HOME_IMAGE_ALT
     modified = f'\n<meta property="article:modified_time" content="{post.updated}">' if post.updated else ""
     main = f"""<article class="box post" id="post">
-<p class="crumb"><a href="../">{ARROW}{p.t("back_home")}</a> · <a href="./">{p.t("blog_all")}</a></p>
-<h1 class="post-title">{esc(post.title)}</h1>
-{_meta_line(p, post)}
+<p class="crumb">{crumb}</p>
+<h1 class="post-title">{_text(post, "title")}</h1>
+{_meta_line(p, post, chips)}
+{role}
 {tag_list}
 {cover}
-<div class="prose" lang="en-US">
-{post.body}
-</div>
+{_links(p, post)}
+{body}{code}
 </article>"""
+    if project:
+        main += _more(p, post, project, posts or [post])
     return _shell(c, title=f"{post.title} | Vitor Pinheiro", description=post.summary,
                   url=f"{c.site}blog/{post.slug}.html", og_type="article", image=image,
                   meta=(f'\n<meta property="og:image:width" content="{share.SIZE[0]}">'
@@ -415,28 +537,46 @@ def render_post(content: Content, post: Post, c: Chrome) -> str:
                   main=main, skip_to="post", p=p)
 
 
-def _entry(p: Page, post: Post) -> str:
-    """One row of the index: title, date and reading time, summary. The text is the post's own
-    English, so it carries lang="en-US" and shows on the Portuguese page too."""
-    return (f'<li><a class="row" href="{post.slug}.html"><div class="body">'
-            f'<span class="t" lang="en-US">{esc(post.title)}</span>{_meta_line(p, post)}'
-            f'<span lang="en-US">{esc(post.summary)}</span></div></a></li>')
+def _entry(p: Page, post: Post, projects: dict[str, Project]) -> str:
+    """One row of the timeline: project and kind, title, date and reading time."""
+    chips = ""
+    if post.project in projects:
+        chips = (f'<span class="chips">{_chip(p.both(projects[post.project].name))} '
+                 f'{_chip(p.t("blog_kind_" + post.kind))}</span>')
+    return (f'<li><a class="row" href="{post.slug}.html"><div class="body">{chips}'
+            f'<span class="t">{_text(post, "title")}</span>{_meta_line(p, post)}</div></a></li>')
+
+
+def _card(p: Page, project: Project, posts: list[Post]) -> str:
+    updates = sum(1 for x in posts if x.project == project.id and x.kind == "update")
+    key = "blog_card_intro" if not updates else "blog_card_one" if updates == 1 else "blog_card_many"
+    # Decorative: the card's text already names the project.
+    picture = (f'<img src="../{esc(project.picture)}" alt="" loading="lazy">' if project.picture
+               else f'<span class="emoji" aria-hidden="true">{esc(project.emoji)}</span>')
+    return (f'<li><a href="{project.id}.html"><span class="pic">{picture}</span>'
+            f'<div class="body"><h3>{p.both(project.name)}</h3><span>{p.both(project.blurb)}</span>'
+            f'{_chip(p.t(key, n=updates))}</div></a></li>')
 
 
 def render_index(content: Content, posts: list[Post], c: Chrome) -> str:
-    """blog/index.html: every post, newest first, in two lists (posts, then fragments)."""
+    """blog/index.html: a card per project that has its intro, then every post by year."""
     p = Page(content)
-    lists = ""
-    for lane, key in (("post", "blog_posts"), ("fragment", "blog_fragments")):
-        rows = "".join(_entry(p, post) for post in posts if post.lane == lane)
-        if rows:
-            lists += f'<h2 class="gh">{p.t(key)}</h2><ul class="menu blog-list">{rows}</ul>'
+    projects = {x.id: x for x in content.projects}
+    intros = {post.project for post in posts if post.kind == "intro"}
+    cards = "".join(_card(p, x, posts) for x in content.projects if x.id in intros)
+    years = "".join(
+        f'<h3 class="year">{year}</h3><ul class="menu blog-list">'
+        + "".join(_entry(p, post, projects) for post in posts if post.date[:4] == year) + "</ul>"
+        for year in sorted({post.date[:4] for post in posts}, reverse=True))
     main = f"""<section class="box post" id="blog-index">
 <p class="crumb"><a href="../">{ARROW}{p.t("back_home")}</a></p>
 <h1 class="post-title">{p.t("blog_title")}</h1>
 <p class="small">{p.t("blog_intro")} <a href="feed.xml">{p.t("blog_feed")}</a></p>
-{lists}
 </section>"""
+    if cards:
+        main += (f'\n<section class="box post"><h2 class="gh">{p.t("blog_projects")}</h2>'
+                 f'<ul class="projects">{cards}</ul></section>')
+    main += f'\n<section class="box post"><h2 class="gh">{p.t("blog_latest_posts")}</h2>{years}</section>'
     return _shell(c, title="Blog | Vitor Pinheiro", description=FEED_SUBTITLE, url=f"{c.site}blog/",
                   og_type="website", image=f"{c.site}{versioned('og-image.png')}", meta="",
                   main=main, skip_to="blog-index", p=p)

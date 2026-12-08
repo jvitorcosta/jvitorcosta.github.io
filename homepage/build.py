@@ -118,7 +118,7 @@ def build(
     if posts:  # the blog exists only once there is a post: no empty index, feed or button
         blog_dir = root / "blog"
         blog_dir.mkdir(exist_ok=True)
-        pages = {f"{post.slug}.html": render_blog_post(content, post) for post in posts}
+        pages = {f"{post.slug}.html": render_blog_post(content, post, posts) for post in posts}
         pages["index.html"] = render_blog_index(content, posts)
         pages["feed.xml"] = render_blog_feed(posts)
         for name, text in pages.items():

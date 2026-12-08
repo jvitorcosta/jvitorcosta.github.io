@@ -1,9 +1,11 @@
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from homepage.blog import BlogError, load_posts, parse_post
+from homepage.blog import BlogError, load_posts, parse_post, parse_translation
+from homepage.content import Project
 from homepage.render import render_blog_feed, render_blog_index, render_blog_post, render_home
 from tests.test_render import REPOS, content, live
 
@@ -18,7 +20,7 @@ def post(body="Text.\n", header=HEAD, slug="t"):
 
 def test_the_sample_post_has_every_construct():
     p = parse_post(SAMPLE, "sample-post")
-    assert (p.title, p.date, p.updated, p.lane) == ("A sample post for the tests", "2026-11-26", "2026-11-27", "post")
+    assert (p.title, p.date, p.updated, p.project, p.kind) == ("A sample post for the tests", "2026-11-26", "2026-11-27", "", "")
     assert p.tags == ("garmin", "monkey-c") and p.cover == "images/cover.png"
     html = p.body
     assert "<code>inline code</code>" in html and "<strong>bold</strong>" in html and "<em>italic</em>" in html
@@ -60,7 +62,9 @@ def test_duplicate_headings_get_different_ids():
     ("---\ntitle: T\ntitle: U\ndate: 2026-11-26\nsummary: S\n---\nx\n", "blog/posts/t.md:3: title is set twice"),
     ("---\ndate: 2026-11-26\nsummary: S\n---\nx\n", "the header needs title"),
     ("---\ntitle: T\ndate: 26/11/2026\nsummary: S\n---\nx\n", "date must be YYYY-MM-DD"),
-    ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\nlane: story\n---\nx\n", "lane is post or fragment"),
+    ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\nkind: story\n---\nx\n", "kind is intro or update"),
+    ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\nproject: other\nkind: intro\n---\nx\n", "the file other.md"),
+    ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\ndemo: javascript:alert(1)\n---\nx\n", "demo must be an https:// address"),
     ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\ntags: garmin\n---\nx\n", "tags look like"),
     ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\ncover: images/a.png\n---\nx\n", "a cover needs cover_alt"),
     ("---\ntitle: T\ndate: 2026-11-26\nsummary: S\ncover: ../a.png\ncover_alt: A\n---\nx\n", "relative path inside blog/"),
@@ -135,7 +139,7 @@ def test_the_post_page_has_title_meta_and_share_tags():
     assert '<meta property="article:published_time" content="2026-11-26">' in html
     assert '<meta property="article:modified_time" content="2026-11-27">' in html
     assert '<meta name="description" content="One sentence for the list, the feed and the share preview.">' in html
-    assert html.count("<h1") == 1 and '<h1 class="post-title">A sample post for the tests</h1>' in html
+    assert html.count("<h1") == 1 and '<h1 class="post-title"><span lang="en-US">A sample post for the tests</span></h1>' in html
 
 
 def test_the_post_page_shows_dates_reading_time_and_tags():
@@ -179,7 +183,6 @@ FRAGMENT = (
     "---\n"
     "title: A short note\n"
     "date: 2026-12-02\n"
-    "lane: fragment\n"
     "tags: [til]\n"
     "summary: Note & more\n"
     "---\n\n"
@@ -191,20 +194,76 @@ def two_posts():
     return [parse_post(FRAGMENT, "short-note"), parse_post(SAMPLE, "sample-post")]
 
 
-def test_the_index_lists_posts_and_fragments_with_their_dates():
-    html = render_blog_index(content(), two_posts())
-    assert html.index('<span lang="en">Posts</span>') < html.index("Fragments")
+def test_the_index_lists_every_post_under_its_year():
+    old = parse_post(SAMPLE.replace("2026-11-26", "2025-03-01").replace("2026-11-27", "2025-03-02"), "older")
+    html = render_blog_index(content(), [*two_posts(), old])
     assert '<a class="row" href="sample-post.html">' in html and '<a class="row" href="short-note.html">' in html
-    assert '<span class="t" lang="en-US">A sample post for the tests</span>' in html
-    assert '<span lang="en-US">Note &amp; more</span>' in html
+    assert '<span class="t"><span lang="en-US">A sample post for the tests</span></span>' in html
+    assert html.index('<h3 class="year">2026</h3>') < html.index('<h3 class="year">2025</h3>') < html.index("older.html")
     assert '<link rel="canonical" href="https://jvitorcosta.github.io/blog/">' in html
     assert '<a href="feed.xml">' in html and 'rel="alternate" type="application/atom+xml"' in html
     assert html.count("<h1") == 1 and 'href="../site-privacy.html"' in html
+    assert 'class="projects"' not in html  # no project has an intro here
 
 
-def test_the_index_leaves_out_an_empty_lane():
-    html = render_blog_index(content(), [two_posts()[1]])
-    assert "Fragments" not in html and "Posts" in html
+CAR = Project("car", {"en": "Car", "pt": "Carro"}, {"en": "Car tech", "pt": "Tecnologia"}, "assets/car.jpg")
+RADAR = Project("radar", {"en": "Radar", "pt": "Radar"}, {"en": "Map", "pt": "Mapa"}, "", "📍")
+
+
+def project_post(slug, day, extra=""):
+    head = f"---\ntitle: {slug} title\ndate: {day}\nsummary: S\n{extra}---\n\n## Part\n\nText.\n"
+    return parse_post(head, slug)
+
+
+def car_posts():
+    intro = project_post("car", "2026-10-01", "project: car\nkind: intro\nrole: Side project\n"
+                         "code: https://github.com/x/car\ndemo: https://car.example\n"
+                         "embed: https://car.example/?embed=true\npdf: ../file.pdf\n")
+    pt = parse_translation("---\ntitle: Título\nsummary: R\n---\n\n## Parte\n\nTexto.\n", "car.pt.md", intro)
+    return [project_post("lights", "2026-11-01", "project: car\n"), replace(intro, pt=pt)]
+
+
+def test_the_index_has_a_card_for_each_project_with_an_intro():
+    html = render_blog_index(content(projects=[CAR, RADAR]), car_posts())
+    cards = html.split('<ul class="projects">')[1].split("</ul>")[0]
+    assert cards.count("<li>") == 1 and '<a href="car.html">' in cards  # radar has no intro yet
+    assert '<img src="../assets/car.jpg" alt="" loading="lazy">' in cards
+    assert '<span lang="en">Intro + 1 update</span>' in cards
+    row = html.split('href="lights.html">')[1].split("</a>")[0]
+    assert '<span lang="en">Car</span>' in row and '<span lang="en">Update</span>' in row
+
+
+def test_an_intro_has_both_languages_its_links_and_the_rest_of_the_series():
+    posts = car_posts()
+    html = render_blog_post(content(projects=[CAR]), posts[1], posts)
+    assert '<h1 class="post-title"><span lang="en">car title</span><span lang="pt">Título</span></h1>' in html
+    assert '<div class="prose" lang="en">' in html and '<div class="prose" lang="pt">' in html
+    assert 'id="part"' in html and 'id="pt-parte"' in html
+    assert 'href="https://car.example"' in html and 'href="../file.pdf"' in html and 'href="https://github.com/x/car"' in html
+    assert 'data-src="https://car.example/?embed=true"' in html and "<iframe" not in html
+    series = html.split('<ul class="series">')[1].split("</ul>")[0]
+    assert '<a href="lights.html">' in series and 'aria-current="page"' in series
+
+
+def test_an_update_links_back_to_its_project():
+    posts = car_posts()
+    html = render_blog_post(content(projects=[CAR]), posts[0], posts)
+    crumb = html.split('<p class="crumb">')[1].split("</p>")[0]
+    assert '<a href="car.html"><span lang="en">Car</span><span lang="pt">Carro</span></a>' in crumb
+
+
+def test_load_posts_reads_translations_and_refuses_an_unknown_project(tmp_path, capsys):
+    folder = tmp_path / "blog" / "posts"
+    folder.mkdir(parents=True)
+    (folder / "a.md").write_text(HEAD + "Hi.\n", encoding="utf-8")
+    (folder / "a.pt.md").write_text("---\ntitle: Oi\nsummary: R\n---\n\nOi.\n", encoding="utf-8")
+    (folder / "b.md").write_text(HEAD.replace("summary: S\n", "summary: S\nproject: nope\n") + "x\n", encoding="utf-8")
+    (folder / "c.md").write_text(HEAD + "Hi.\n", encoding="utf-8")
+    (folder / "c.pt.md").write_text("broken\n", encoding="utf-8")
+    posts = {p.slug: p for p in load_posts(tmp_path)}
+    assert sorted(posts) == ["a", "c"] and posts["a"].pt.title == "Oi" and posts["c"].pt is None
+    err = capsys.readouterr().err
+    assert "unknown project" in err and "blog/posts/c.pt.md:1" in err
 
 
 def test_the_feed_is_atom_with_stable_ids_and_escaped_text():

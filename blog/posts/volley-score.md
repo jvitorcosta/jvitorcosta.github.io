@@ -1,7 +1,8 @@
 ---
 title: A volleyball scoreboard for my Forerunner 255
 date: 2026-11-25
-lane: post
+project: garmin-watchfaces
+kind: update
 tags: [garmin, monkey-c, side-project]
 summary: Volley Score keeps a volleyball match on the watch: a split screen that fills as points come, undo for any point, and tie-break rules you pick once.
 cover: images/volleyscore-sim.png

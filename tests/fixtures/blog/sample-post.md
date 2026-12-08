@@ -2,7 +2,6 @@
 title: A sample post for the tests
 date: 2026-11-26
 updated: 2026-11-27
-lane: post
 tags: [garmin, monkey-c]
 summary: One sentence for the list, the feed and the share preview.
 cover: images/cover.png

@@ -17,8 +17,8 @@ blurb_pt = "O cyberdeck do meu carro: painel do motor ao vivo, luzes no relógio
 [[member]]
 repo = "or-solver-streamlit"
 tag = "THESIS"
-picture = "projects/images/solvedor/chart.png"
-url = "projects/solvedor.html"
+picture = "blog/images/solvedor/chart.png"
+url = "blog/solvedor.html"
 emoji = "📈"
 name_en = "SolvedOR"
 name_pt = "SolvedOR"

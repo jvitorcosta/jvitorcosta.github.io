@@ -1,79 +1,10 @@
 <!doctype html>
-<html lang="en" class="pal-nu">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Cyberdeck, tech I build into my car | Vitor Pinheiro</title>
-<meta name="description" content="Open-source firmware for ESP32 screens and a Garmin watch app in my Honda City. It reads the car&#x27;s live engine data for six gauge screens, runs the inside and outside LED lights by touch, voice, gamepad or watch, and shows the song on Spotify as a Game Boy-style Pokémon battle.">
-<link rel="canonical" href="https://jvitorcosta.github.io/projects/car-cyberdeck.html">
-<meta property="og:title" content="Car Cyberdeck, tech I build into my car | Vitor Pinheiro">
-<meta property="og:description" content="Open-source firmware for ESP32 screens and a Garmin watch app in my Honda City. It reads the car&#x27;s live engine data for six gauge screens, runs the inside and outside LED lights by touch, voice, gamepad or watch, and shows the song on Spotify as a Game Boy-style Pokémon battle.">
-<meta property="og:url" content="https://jvitorcosta.github.io/projects/car-cyberdeck.html">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jvitorcosta.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>try{var p=localStorage.getItem("palette");if(/^(night|nu)$/.test(p)){var h=document.documentElement;h.className="pal-"+p;h.setAttribute("data-pal",p)}}catch(e){}try{var h=document.documentElement,l=(navigator.language||"").toLowerCase().indexOf("pt")?"en":"pt";try{var s=localStorage.getItem("lang");if(s=="en"||s=="pt")l=s}catch(e){}h.lang=l}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=0fd0a170">
-
+<meta http-equiv="refresh" content="0; url=../blog/car-cyberdeck.html">
+<link rel="canonical" href="https://jvitorcosta.github.io/blog/car-cyberdeck.html">
+<title>Moved</title>
 </head>
-<body>
-<header class="top">
-<a href="../index.html">&larr; Vitor</a>
-<span class="palettes" role="group" aria-label="Colours" data-aria-en="Colours" data-aria-pt="Cores">
-<button type="button" data-palette="night" aria-label="Mandarin" data-aria-en="Mandarin" data-aria-pt="Mandarim"></button>
-<button type="button" data-palette="nu" aria-label="Purpura" data-aria-en="Purpura" data-aria-pt="Púrpura"></button>
-</span>
-<button type="button" data-lang-toggle aria-label="EN > PT, switch language">EN > PT</button>
-</header>
-<main>
-<div class="box">
-<article>
-<div lang="en">
-<h1>Car Cyberdeck, tech I build into my car</h1>
-<p class="meta">Side project, 2026</p>
-<figure class="cover"><img src="images/car-cyberdeck/dashboard-night.jpg" alt="Both screens and the phone at night on the dashboard of my car"></figure>
-</div>
-<div lang="pt">
-<h1>Car Cyberdeck, a tecnologia que eu coloco no meu carro</h1>
-<p class="meta">Projeto pessoal, 2026</p>
-<figure class="cover"><img src="images/car-cyberdeck/dashboard-night.jpg" alt="As duas telas e o celular à noite no painel do meu carro"></figure>
-</div>
-<div lang="en">
-<h2>What it is</h2>
-<p>A set of cheap ESP32 touchscreens and a small app on my Garmin watch that make my car more fun to drive. They talk to each other over the phone's hotspot, with no server, and to the car itself through a Bluetooth OBD-II adapter.</p>
-<h2>Reading the car</h2>
-<p>The black deck reads the car live: speed, RPM, throttle, engine load, coolant, intake and battery. It draws them on six gauge screens I designed, from a race-wheel layout to a film-monitor look, with a 0-100 km/h timer, the trip and its fuel cost, the average km/l since ignition and the range left in the tank. The tank level comes from the instrument cluster, through a Honda-specific request standard OBD-II doesn't cover. The deck only listens and never writes to the car, and it refuses to switch screens above 3 km/h.</p>
-<h2>The lights</h2>
-<p><img alt="The yellow lights screen at night" src="images/car-cyberdeck/yellow-deck-night.jpg" /></p>
-<p>A second screen drives the car's inside and outside LED controllers over Bluetooth, with a terminal-style dashboard. I control them by touch, Siri, a PS3 controller or the watch, and in music mode they follow the colour of each song.</p>
-<h2>The music</h2>
-<p><img alt="The Game Boy Advance shell on the dashboard, showing a song as a Pokémon battle" src="images/car-cyberdeck/companion.jpg" /></p>
-<p>Where it started: the song playing on Spotify as an old Game Boy-style Pokémon battle, with a random Pokémon walking the HP bar and synced lyrics in the dialogue box, Japanese and Chinese included. A karaoke view shows the lyrics full screen, and the watch can start any of my playlists.</p>
-<h2>The part I'm careful about</h2>
-<p>It lives in a moving car on a phone hotspot that drops all the time, so it has to fail safely. It boots straight to the gauges without waiting for WiFi, updates go over WiFi, and if a new version crashes early the deck rolls back to the last good one. Watchdogs and back-offs keep it from hanging when a link drops, and the requests that change the lights are signed, so other devices on the hotspot can't take over. What can only be checked on the road goes on a list of car checks.</p>
-<p><strong>Stack:</strong> C++17, Arduino, PlatformIO, ESP32 and ESP32-S3, Bluetooth LE, OBD-II, Garmin Connect IQ, host-side unit tests, CI, tagged releases</p>
-<p><a href="https://github.com/jvitorcosta/car-cyberdeck">View the code on GitHub</a></p>
-</div>
-<div lang="pt">
-<h2>O que é</h2>
-<p>Um conjunto de telas touch ESP32 baratinhas e um appzinho no meu relógio Garmin que deixam meu carro mais legal de dirigir. Elas conversam entre si pelo hotspot do celular, sem servidor, e com o próprio carro por um adaptador OBD-II Bluetooth.</p>
-<h2>Lendo o carro</h2>
-<p>O deck preto lê o carro ao vivo: velocidade, RPM, acelerador, carga do motor, temperatura da água, admissão e bateria. Ele desenha tudo em seis telas de painel que eu criei, de um layout de volante de corrida a um visual de monitor de filme, com cronômetro de 0 a 100 km/h, a viagem e quanto ela custou de gasolina, a média de km/l desde a ignição e a autonomia que resta no tanque. O nível do tanque vem do painel de instrumentos, por um pedido específico da Honda que o OBD-II padrão não cobre. O deck só escuta e nunca escreve no carro, e não deixa trocar de tela acima de 3 km/h.</p>
-<h2>As luzes</h2>
-<p><img alt="A tela amarela das luzes à noite" src="images/car-cyberdeck/yellow-deck-night.jpg" /></p>
-<p>Uma segunda tela comanda os controladores de LED de dentro e de fora por Bluetooth, com um painel estilo terminal. Eu controlo por toque, Siri, um controle de PS3 ou o relógio, e no modo música as luzes seguem a cor de cada música.</p>
-<h2>A música</h2>
-<p><img alt="A carcaça de Game Boy Advance no painel, mostrando uma música como batalha Pokémon" src="images/car-cyberdeck/companion.jpg" /></p>
-<p>Foi onde tudo começou: a música que tá tocando no Spotify como uma batalha Pokémon das antigas, no estilo Game Boy, com um Pokémon aleatório andando pela barra de HP e a letra sincronizada na caixa de diálogo, inclusive em japonês e chinês. Um modo karaokê mostra a letra em tela cheia, e o relógio consegue tocar qualquer playlist minha.</p>
-<h2>A parte em que eu tomo cuidado</h2>
-<p>Ele vive num carro em movimento, ligado num hotspot de celular que cai toda hora, então precisa falhar de forma segura. Ele liga direto nas telas do painel sem esperar o WiFi, as atualizações chegam por WiFi, e se uma versão nova der crash logo no começo, o deck volta pra última versão boa. Watchdogs e back-offs evitam que ele trave quando uma conexão cai, e os comandos que mudam as luzes são assinados, então outros aparelhos no hotspot não conseguem assumir o controle. O que só dá pra conferir na rua entra numa lista de testes no carro.</p>
-<p><strong>Stack:</strong> C++17, Arduino, PlatformIO, ESP32 e ESP32-S3, Bluetooth LE, OBD-II, Garmin Connect IQ, testes unitários no host, CI, releases com tag</p>
-<p><a href="https://github.com/jvitorcosta/car-cyberdeck">Ver o código no GitHub</a></p>
-</div>
-</article>
-</div>
-</main>
-<script src="../assets/site.js?v=8f2848e8" defer></script>
-</body>
+<body><p>Moved to <a href="../blog/car-cyberdeck.html">car-cyberdeck</a>.</p></body>
 </html>
