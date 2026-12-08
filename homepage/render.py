@@ -323,9 +323,8 @@ def _writing(p: Page, posts: list[Post]) -> str:
     return (f'<section class="box" id="writing"><h2 class="h px"><span>{ARROW}{p.t("blog")}{p.zh("blog")}</span>'
             f'<a href="blog/">{p.t("blog_all")}</a></h2>'
             f'<ul class="menu"><li><a class="row" href="blog/{post.slug}.html">{shot}<div class="body">'
-            f'<span class="k px">{p.t("blog_latest")}</span>'
             f'<span class="t" lang="en-US">{esc(post.title)}</span>{when} · {minutes}<br>'
-            f'<span lang="en-US">{esc(clip(post.summary, 140))}</span></div></a></li></ul></section>')
+            f'<span class="sum" lang="en-US">{esc(clip(post.summary, 140))}</span></div></a></li></ul></section>')
 
 
 def _print_contacts(p: Page) -> str:
@@ -386,9 +385,7 @@ def _work(p: Page, site_root: Path) -> str:
         # A group with a heading is its own small disclosure (the first one open), so a long role
         # such as four groups of bullets reads as four short rows; a group without one is a plain list.
         groups = "".join(_group(h, items, first=n == 0) for n, (h, items) in enumerate(j.details))
-        # The first role opens on load, so a visitor sees proof without a click.
-        opened = " open" if not any("<details" in r for r in roles) else ""
-        roles.append(f'<li><details class="job"{opened}><summary>{head}</summary>'
+        roles.append(f'<li><details class="job"><summary>{head}</summary>'
                      f'<div class="did" lang="en-US">{groups}</div></details></li>')
     jobs = f'<ol class="jobs">{"".join(roles)}</ol>' if roles else ""
     # "Tap" on touch screens, "Click" where a mouse hovers (assets/site.css picks one).
@@ -547,9 +544,9 @@ def render_home(content: Content, live: LiveData, repos: list[Repo], site_root: 
     # Two columns on a wide screen (assets/site.css), one on a phone. The code order is the phone
     # order, which screen readers and the keyboard follow too: who I am and my projects, then
     # the rest.
-    # Wide screens: who I am, my latest post, what I build and where I work on the left. Phones show
-    # Work last (CSS).
-    side = [_trainer(p), _ask(p), _writing(p, list(posts)), _party(p, repos, site_root), _work(p, site_root)]
+    # Wide screens: who I am, what I build, my latest post and where I work on the left. Phones show
+    # Studying and Work last (CSS).
+    side = [_trainer(p), _ask(p), _party(p, repos, site_root), _writing(p, list(posts)), _work(p, site_root)]
     rest = [right_now(p, live), _pc_box(p, repos, site_root), _study(p)]
     body = (f'{_top(p, "blog/" if posts else "")}\n<div class="cols">\n'
             f'<div class="col side">\n{chr(10).join(s for s in side if s)}\n</div><!-- /side -->\n'

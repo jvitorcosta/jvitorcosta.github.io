@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 
 from homepage.markup import ARROW, Page, clip, esc, safe_url
 from homepage.model import Activity, Anime, Book, Film, LiveData, Song
@@ -148,10 +149,23 @@ def _activity(p: Page, act: Activity, updated: str = "") -> str:
     return f'<li><div class="row">{inner}</div>{p.go("strava")}</li>'
 
 
+QUIET_DAYS = 3  # a source this many days behind is stuck, not just between refreshes
+
+
+def _stuck_since(live: LiveData, name: str) -> str:
+    """The row's last good day when it is old enough to be worth saying, else ""."""
+    day = live.updated.get(name, "")
+    try:
+        quiet = (date.fromisoformat(live.today) - date.fromisoformat(day)).days
+    except (TypeError, ValueError):
+        return ""
+    return day if quiet >= QUIET_DAYS else ""
+
+
 def right_now(p: Page, live: LiveData) -> str:
-    # Each row says when its source last answered, so a row that has been stuck for days shows it.
+    # A row that has been stuck for days says since when; a fresh one needs no date.
     others = [
-        render(p, value, live.updated.get(name, ""))
+        render(p, value, _stuck_since(live, name))
         for render, value, name in ((_film, live.film, "film"), (_anime, live.anime, "anime"),
                                     (_book, live.book, "book"), (_activity, live.activity, "activity"))
         if value is not None

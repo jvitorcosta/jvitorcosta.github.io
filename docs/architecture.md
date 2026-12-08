@@ -81,8 +81,8 @@ and `Job`.
 
 | Column (wide screens) | Sections, in code order |
 |---|---|
-| left, `.col.side` | trainer card, latest post (`#writing`, only with a post), Favorites (`#party`), Experience (`#work`) |
-| right | Lately (`#right-now`), Projects (`#pc-box`) |
+| left, `.col.side` | trainer card, Favorites (`#party`), latest post (`#writing`, only with a post), Experience (`#work`) |
+| right | Lately (`#right-now`), Projects (`#pc-box`), Studying (`#study`) |
 
 Section names on the page differ from the names in code because the page was renamed after the
 code was written. The code keeps the old names:
@@ -103,7 +103,8 @@ How each section decides what to show:
 - **Favorites:** the tiles in `data/party.toml`, in file order. A tile links to its `url` if set,
   else to `projects/<repo>.html` when that case page exists, else to the GitHub repo. A tile
   whose repo is not in the GitHub list and has no `url` is skipped with a warning.
-- **Lately:** song, film, anime, book, activity, in that order; a row with no data is left out.
+- **Lately:** song, film, anime, book, activity, in that order; a row with no data is left out. A row whose source has not
+  answered for 3 days or more says since when.
   See [sources.md](sources.md) for how each row is picked.
 - **Projects:** my public repos minus the ones already shown as Favorites. Pinned rows from
   `data/pc_box.toml` come first in file order, then the rest newest-pushed first, with coursework
