@@ -521,7 +521,8 @@ def test_vendored_icons_are_plain_svgs():
 def _case_page(tmp_path, slug):
     """A project's intro post: the homepage links to it."""
     (tmp_path / "blog" / "posts").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "blog" / "posts" / f"{slug}.md").write_text("x")
+    (tmp_path / "blog" / "posts" / f"{slug}.md").write_text(
+        "---\ntitle: T\ndate: 2026-01-01\nsummary: S\n---\n\nx\n", encoding="utf-8")
 
 
 def test_pc_box_case_field_links_the_case_page_and_keeps_github_and_try(tmp_path):
@@ -549,6 +550,12 @@ def test_pc_box_case_field_must_be_a_plain_slug(tmp_path):
     box = section(render(tmp_path, c=content(pc_box=texts), repos=[repo("or-solver")]),
                   "pc-box", "work")
     assert "blog/" not in box
+
+
+def test_a_broken_intro_is_not_linked(tmp_path):
+    _case_page(tmp_path, "solvedor")
+    (tmp_path / "blog" / "posts" / "solvedor.md").write_text("no header\n", encoding="utf-8")
+    assert "blog/solvedor.html" not in render(tmp_path)
 
 
 def test_work_links_the_resume_case_page_when_it_exists(tmp_path):

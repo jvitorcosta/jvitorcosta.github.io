@@ -494,7 +494,8 @@ def render_post(content: Content, post: Post, c: Chrome, posts: list[Post] | Non
     chips = ""
     if project:
         name = p.both(project.name)
-        crumb += f' · {name}' if post.kind == "intro" else f' · <a href="{project.id}.html">{name}</a>'
+        intro = post.kind != "intro" and any(x.slug == project.id for x in posts or [])
+        crumb += f' · <a href="{project.id}.html">{name}</a>' if intro else f' · {name}'
         chips = _chip(p.t("blog_kind_" + post.kind)) + " "
     tags = "".join(f"<li>{esc(t)}</li>" for t in post.tags)
     tag_list = f'<ul class="tags" aria-label="Tags">{tags}</ul>' if tags else ""

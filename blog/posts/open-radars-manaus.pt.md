@@ -13,7 +13,7 @@ Um registro aberto dos equipamentos fixos de fiscalização de trânsito em Mana
 1. As fontes oficiais dão endereços e sentidos, mas não coordenadas.
 2. Cada endereço é posicionado automaticamente na malha viária do OpenStreetMap e vira um candidato. O que eu vejo na rua e o que as pessoas relatam também são candidatos.
 3. Uma pessoa confere o candidato num mapa de revisão, ajusta e confirma. Só os pontos confirmados são publicados.
-4. Cada mudança é validada pela integração contínua e sai como uma versão com data, em CSV e GeoJSON.
+4. Cada mudança é validada pela integração contínua, e as versões saem com data, em CSV e GeoJSON.
 
 ## Como está
 

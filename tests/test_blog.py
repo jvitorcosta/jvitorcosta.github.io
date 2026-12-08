@@ -252,6 +252,31 @@ def test_an_update_links_back_to_its_project():
     assert '<a href="car.html"><span lang="en">Car</span><span lang="pt">Carro</span></a>' in crumb
 
 
+def test_an_update_without_an_intro_names_the_project_without_a_link():
+    update = car_posts()[0]
+    html = render_blog_post(content(projects=[CAR]), update, [update])
+    assert 'href="car.html"' not in html and '<span lang="en">Car</span>' in html
+
+
+def test_every_committed_post_and_translation_loads(capsys):
+    posts = {p.slug: p for p in load_posts(ROOT)}
+    assert "::warning::" not in capsys.readouterr().err
+    for source in (ROOT / "blog" / "posts").glob("*.md"):
+        slug = source.name.removesuffix(".md")
+        if slug.endswith(".pt"):
+            assert posts[slug.removesuffix(".pt")].pt, source.name
+        else:
+            assert slug in posts, source.name
+
+
+def test_posts_carry_no_internal_notes():
+    # The write-ups moved here from curriculum-vitae, which scans its public text for these.
+    markers = (r"\(Vitor, 20\d\d", r"decided 20\d\d", r"\bCONFLICTS\b", r"\bunverified\b", r"private/")
+    for source in (ROOT / "blog" / "posts").glob("*.md"):
+        text = source.read_text(encoding="utf-8")
+        assert not [m for m in markers if re.search(m, text, re.IGNORECASE)], source.name
+
+
 def test_load_posts_reads_translations_and_refuses_an_unknown_project(tmp_path, capsys):
     folder = tmp_path / "blog" / "posts"
     folder.mkdir(parents=True)

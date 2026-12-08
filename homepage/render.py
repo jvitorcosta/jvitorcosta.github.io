@@ -77,10 +77,15 @@ def _party(p: Page, repos: list[Repo], site_root: Path) -> str:
 
 
 def _intro_page(slug: str, site_root: Path) -> str:
-    """blog/<slug>.html when the blog has a post of that name (a project's intro), else ""."""
-    if CASE_SLUG.fullmatch(slug) and (site_root / "blog" / "posts" / f"{slug}.md").exists():
-        return f"blog/{slug}.html"
-    return ""
+    """blog/<slug>.html when the post of that name (a project's intro) loads, else ""."""
+    source = site_root / "blog" / "posts" / f"{slug}.md"
+    if not CASE_SLUG.fullmatch(slug) or not source.exists():
+        return ""
+    try:
+        blog.parse_post(source.read_text(encoding="utf-8"), slug)
+    except (blog.BlogError, OSError, UnicodeDecodeError):
+        return ""  # load_posts warns about it and writes no page, so nothing links to it
+    return f"blog/{slug}.html"
 
 
 def _repo(p: Page, r: Repo, site_root: Path) -> str:

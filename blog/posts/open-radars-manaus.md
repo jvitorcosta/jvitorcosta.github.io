@@ -17,7 +17,7 @@ An open record of the fixed traffic-enforcement devices in Manaus: speed cameras
 1. Official sources give street addresses and directions, but no coordinates.
 2. Each address is placed on the OpenStreetMap road network automatically and becomes a candidate. What I see on the street and what people report are candidates too.
 3. A person checks the candidate on a review map, adjusts it and confirms it. Only confirmed points are published.
-4. Every change is validated by CI and released as a dated version, as CSV and GeoJSON.
+4. Every change is validated by CI, and versions are released with a date, as CSV and GeoJSON.
 
 ## Where it stands
 

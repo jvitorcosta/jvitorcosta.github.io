@@ -4,7 +4,7 @@
 # title_en, title_pt  the row's name; without them the row shows the repo name
 # tag   ai, data, tool, gadget, uni or course (labels in strings.toml, tag_<name>)
 # pin   true puts the row at the top, in the order of this file; the rest stay newest first
-# case  optional; the row's name links to projects/<case>.html when that page exists
+# case  optional; the row's name links to blog/<case>.html when that post exists
 #       (the GitHub and "try it" links stay).
 
 [ask-vitor]
