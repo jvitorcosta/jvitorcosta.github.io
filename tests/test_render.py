@@ -187,6 +187,7 @@ def test_sections_in_order(tmp_path):
     # Code order is the wide-screen order, left column first; phones move Lately up and Work to the end.
     html = render(tmp_path)
     idx = [html.index(f'id="{s}"') for s in ("trainer", "party", "work", "right-now", "pc-box")]
+    assert "#party { order" not in (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
     assert idx == sorted(idx)
     assert html.startswith("<!doctype html>")
     assert '<html lang="en" class="pal-nu">' in html
@@ -711,7 +712,7 @@ def test_a_role_with_details_opens_and_keeps_its_summary(tmp_path):
             Job("AI/ML Software Engineer", "Nubank", "Sep 2022", "Jul 2026")]
     work = section(render(tmp_path, c=content(jobs=jobs)), "work")
     assert work.count('<details class="job"') == 1  # a native disclosure, no JS
-    assert '<details class="job" open>' in work  # the first role opens on load
+    assert '<details class="job" open>' not in work  # every role starts closed
     first, rest = work.split("</details></li>", 1)  # the end of the first role
     assert "<summary><b>Senior AI/ML Engineer</b>Qubika · " in first
     assert "<li>Built &lt;a thing&gt; &amp; shipped it.</li>" in first
@@ -1031,15 +1032,14 @@ def test_theme_color_follows_the_palette(tmp_path):
         assert f".pal-{key} {{ --bg:{colour};" in css  # same colour as the palette background
 
 
-def test_only_the_first_role_with_details_opens_and_the_hint_has_tap_and_click(tmp_path):
+def test_every_role_starts_closed_and_the_hint_has_tap_and_click(tmp_path):
     details = (("", ("Did a thing.",)),)
     jobs = [Job("A", "Plain", "Jan 2026", "Feb 2026"),
             Job("B", "First", "Jan 2025", "Dec 2025", details),
             Job("C", "Second", "Jan 2024", "Dec 2024", details)]
     work = section(render(tmp_path, c=content(jobs=jobs)), "work")
-    assert work.count('<details class="job" open>') == 1 and work.count('<details class="job"') == 2
+    assert '<details class="job" open>' not in work and work.count('<details class="job"') == 2
     assert work.index("<summary><b>B</b>") < work.index("</details>") < work.index("<summary><b>C</b>")
-    assert work.index('class="job" open') < work.index("<summary><b>B</b>")
     assert '<span class="tap">' in work and '<span class="click">' in work
     assert "Click a role to see what I did there." in work and "Clique em um cargo" in work
 
@@ -1052,9 +1052,9 @@ def test_the_first_headed_group_of_a_role_opens_and_the_rest_stay_closed(tmp_pat
     assert '<span class="n">2</span>' in work  # the count of bullets in the first group
 
 
-def test_live_rows_say_when_their_source_last_answered(tmp_path):
+def test_a_row_stuck_for_days_says_when_its_source_last_answered(tmp_path):
     lv = live(updated={"film": "2026-11-24", "anime": "2026-11-23", "book": "2026-11-22",
-                       "activity": "2026-11-21", "song": "2026-11-25"})
+                       "activity": "2026-11-21", "song": "2026-11-01"}, today="2026-11-27")
     box = section(render(tmp_path, lv=lv), "right-now")
     for en, pt in (("Updated Nov 24", "Atualizado em 24 nov"), ("Updated Nov 23", "Atualizado em 23 nov"),
                    ("Updated Nov 22", "Atualizado em 22 nov"), ("Updated Nov 21", "Atualizado em 21 nov")):
@@ -1062,8 +1062,13 @@ def test_live_rows_say_when_their_source_last_answered(tmp_path):
     assert box.count('class="upd"') == 4  # the Spotify row is live in the browser, so it has none
 
 
+def test_a_fresh_row_has_no_updated_line(tmp_path):
+    lv = live(updated={"film": "2026-11-27", "anime": "2026-11-26", "book": "2026-11-25"}, today="2026-11-27")
+    assert 'class="upd"' not in section(render(tmp_path, lv=lv), "right-now")
+
+
 def test_a_row_without_a_known_fetch_date_has_no_updated_line(tmp_path):
-    box = section(render(tmp_path, lv=live(updated={"film": "not a date"})), "right-now")
+    box = section(render(tmp_path, lv=live(updated={"film": "not a date"}, today="2026-11-27")), "right-now")
     assert 'class="upd"' not in box
 
 

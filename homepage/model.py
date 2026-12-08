@@ -86,6 +86,7 @@ class LiveData:
     activity: Activity | None
     anime: Anime | None = None
     updated: dict[str, str] = field(default_factory=dict)  # source name -> ISO date of its last good fetch
+    today: str = ""  # ISO date of this build, to tell a stuck row from a fresh one
 
 
 def to_dict(obj: Any) -> dict:

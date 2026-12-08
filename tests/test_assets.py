@@ -261,7 +261,7 @@ def test_two_columns_only_on_wide_screens():
     # Work sits in the left column, so it is too tall to pin; phones put Lately first and Work last.
     assert "position: sticky" not in text
     phone = re.search(r"@media \(max-width: 899px\) \{(.*?)\n\}", text, re.S).group(1)
-    assert "#right-now { order: 1; }" in phone and "#work { order: 4; }" in phone
+    assert "#right-now { order: 1; }" in phone and "#study { order: 3; }" in phone and "#work { order: 4; }" in phone
 
 
 @pytest.mark.parametrize("name", PALETTES)

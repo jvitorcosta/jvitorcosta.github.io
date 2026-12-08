@@ -110,7 +110,7 @@ def build(
     live_dir.mkdir(parents=True, exist_ok=True)
     prune(live_dir, used)
     updated = state.get("updated") if isinstance(state.get("updated"), dict) else {}
-    live = LiveData(song=song, film=film, book=book, activity=activity, anime=anime, updated=updated)
+    live = LiveData(song=song, film=film, book=book, activity=activity, anime=anime, updated=updated, today=today)
     posts = load_posts(root)
     html = render_home(content, live, repos, root, posts)
     index = root / "index.html"

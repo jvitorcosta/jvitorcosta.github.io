@@ -108,14 +108,14 @@ main > header.top { padding: 0; }
   .cols { display: flex; gap: 16px; align-items: flex-start; }
   .col { flex: 1; min-width: 0; }
 }
-/* Phones: one column. The trainer card, the latest post and what I'm studying come first, in code
-   order; then Lately, Favorites, the PC box, and Work at the end. */
+/* Phones: one column. The trainer card, Favorites and the latest post come first, in code order;
+   then Lately, the PC box, what I'm studying, and Work at the end. */
 @media (max-width: 899px) {
   .cols { display: flex; flex-direction: column; }
   .col { display: contents; }
   #right-now { order: 1; }
-  #party { order: 2; }
-  #pc-box { order: 3; }
+  #pc-box { order: 2; }
+  #study { order: 3; }
   #work { order: 4; }
 }
 
@@ -402,8 +402,10 @@ a.row:hover .t { text-decoration: underline; }
   border: 3px solid var(--line);
 }
 .th.tall { height: 66px; }
-/* The latest post's cover, bigger than a Lately thumbnail so a screenshot stays readable. */
-.th.shot { width: 96px; height: 96px; object-fit: contain; }
+/* The latest post's cover, bigger than a Lately thumbnail so a screenshot stays readable, and its
+   summary cut at two lines so the card stays short. */
+.th.shot { width: 72px; height: 72px; object-fit: contain; }
+.menu .sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .stv {
   flex: none;
   display: grid; place-items: center;

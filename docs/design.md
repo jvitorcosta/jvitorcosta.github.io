@@ -29,15 +29,18 @@ So the page leads with me and my projects, and the live rows make it feel curren
 
 ## Layout
 
-- **Phones (under 900px):** one column, in this order: trainer card, latest post, Studying, Lately,
-  Favorites, Projects, Experience. The latest post sits right under who I am, so new writing is the
-  first thing a returning visitor sees; the live rows start lower on the page for that.
-- **Wide screens (900px and up):** two columns, at most 1000px wide. Left: trainer card, latest post,
-  Favorites, Experience. Right: Lately, Projects. Nothing is pinned while scrolling.
+- **Phones (under 900px):** one column, in this order: trainer card, Favorites, latest post, Lately,
+  Projects, Studying, Experience. My projects come right after who I am, on the first screen.
+- **Wide screens (900px and up):** two columns, at most 1000px wide. Left: trainer card, Favorites,
+  latest post, Experience. Right: Lately, Projects, Studying. Nothing is pinned while scrolling.
+- Every role in Experience starts closed. An open one is a wall of text on a phone and left the right
+  column ending far above the left.
 - The code writes sections in the wide-screen order, and CSS `order` rearranges it on
   phones. So on phones, screen readers and the keyboard follow the wide-screen order instead. That is
   accepted because the sections don't depend on each other.
-- Projects shows 5 rows so the right column ends about level with the left on a laptop.
+- The two columns should end about level on a laptop; Projects shows 5 rows for that.
+- The latest post's card is short: no label under the BLOG heading, and the summary stops at two lines.
+- A Lately row says "Updated" only when its source has been quiet for 3 days or more.
 - Favorites is a 2×2 grid of 4 tiles. A fifth project goes to Projects, not to a lonely tile.
 
 ## Print
