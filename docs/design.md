@@ -47,7 +47,8 @@ So the page leads with me and my projects, and the live rows make it feel curren
 ## Blog
 
 - The index shows the projects first, as cards, then every post by date under year headings.
-- A project's intro is its home: the later posts about it are listed at its end.
+- A project's intro is its home. Every post page has the project tree beside the text, all open
+  (a phone folds it behind a "Projects" button): nested lists in a `nav`, not an ARIA tree.
 - One h1 per page, left-aligned text in a narrow column; the pixel font only on titles and section
   headings.
 

@@ -233,7 +233,7 @@ def test_the_index_has_a_card_for_each_project_with_an_intro():
     assert '<span lang="en">Car</span>' in row and '<span lang="en">Update</span>' in row
 
 
-def test_an_intro_has_both_languages_its_links_and_the_rest_of_the_series():
+def test_an_intro_has_both_languages_and_its_links():
     posts = car_posts()
     html = render_blog_post(content(projects=[CAR]), posts[1], posts)
     assert '<h1 class="post-title"><span lang="en">car title</span><span lang="pt">Título</span></h1>' in html
@@ -241,8 +241,19 @@ def test_an_intro_has_both_languages_its_links_and_the_rest_of_the_series():
     assert 'id="part"' in html and 'id="pt-parte"' in html
     assert 'href="https://car.example"' in html and 'href="../file.pdf"' in html and 'href="https://github.com/x/car"' in html
     assert 'data-src="https://car.example/?embed=true"' in html and "<iframe" not in html
-    series = html.split('<ul class="series">')[1].split("</ul>")[0]
-    assert '<a href="lights.html">' in series and 'aria-current="page"' in series
+
+
+def test_a_post_page_has_the_tree_of_every_project_all_open():
+    note = project_post("hello", "2026-12-01")
+    posts = [*car_posts(), project_post("radar", "2026-09-01", "project: radar\nkind: intro\n"), note]
+    html = render_blog_post(content(projects=[CAR, RADAR]), posts[0], posts)
+    assert '<main class="in with-tree">' in html and "<details" not in html
+    tree = html.split('<div class="tree" id="tree">')[1].split("</nav>")[0]
+    assert tree.index(">Car<") < tree.index('href="car.html"') < tree.index('href="lights.html"') < tree.index(">Radar<")
+    assert '<a href="lights.html" aria-current="page">' in tree and tree.count("aria-current") == 1
+    assert '<span lang="en">Intro</span>' in tree and '<span lang="en">Notes</span>' in tree and 'href="hello.html"' in tree
+    assert html.index('class="box side"') < html.index('id="post"')  # the skip link jumps past the tree
+    assert 'with-tree' not in render_blog_index(content(projects=[CAR]), posts)
 
 
 def test_an_update_links_back_to_its_project():

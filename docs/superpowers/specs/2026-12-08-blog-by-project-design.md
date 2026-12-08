@@ -27,7 +27,7 @@ updates. The blog should read well and be easy to scan on a phone.
   A project's intro is the post whose slug is the project id.
 - `<slug>.pt.md` next to a post holds the Portuguese title, summary, labels and body. Without it
   the post stays English on both.
-- An intro ends with "More on this project": its posts, newest first.
+- Every post page has a tree of all projects and their posts beside the text, all open (João picked it over a list at the end of each post and over three columns); a phone folds it behind a "Projects" button.
 - The case study texts move from curriculum-vitae to `blog/posts/`; curriculum-vitae only writes
   the redirects from the old addresses.
 - An intro keeps the day its case page first went live as its date.

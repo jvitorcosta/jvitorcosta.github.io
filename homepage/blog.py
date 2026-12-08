@@ -379,7 +379,7 @@ class Chrome:
 
 
 def _shell(c: Chrome, *, title: str, description: str, url: str, og_type: str, image: str,
-           meta: str, main: str, skip_to: str, p: Page) -> str:
+           meta: str, main: str, skip_to: str, p: Page, layout: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en" class="pal-nu">
 <head>
@@ -405,7 +405,7 @@ def _shell(c: Chrome, *, title: str, description: str, url: str, og_type: str, i
 </head>
 <body>
 <a class="skip" href="#{skip_to}">{p.t("skip")}</a>
-<main class="in">
+<main class="in{layout}">
 {c.top}
 {main}
 </main>
@@ -473,17 +473,26 @@ def _links(p: Page, post: Post) -> str:
     return out
 
 
-def _more(p: Page, post: Post, project: Project, posts: list[Post]) -> str:
-    """Every post of the same project, newest first, with this one marked."""
-    rows = ""
-    for other in (x for x in posts if x.project == project.id):
-        title = _text(other, "title")
-        link = (f'<b aria-current="page">{title}</b>' if other.slug == post.slug
-                else f'<a href="{other.slug}.html">{title}</a>')
-        rows += (f'<li>{_chip(p.t("blog_kind_" + other.kind))} {link} '
-                 f'<time datetime="{other.date}">{_long_date(p, other.date)}</time></li>')
-    return (f'\n<section class="box post" id="more"><h2 class="gh">{p.t("blog_more")}</h2>'
-            f'<ul class="series">{rows}</ul></section>')
+def _tree(p: Page, current: Post, posts: list[Post]) -> str:
+    """The sidebar of a post page: every post under its project, all open. The intro comes first,
+    then the updates from oldest to newest. A phone folds it behind a button (site.js)."""
+    known = {x.id for x in p.c.projects}
+    groups = [(p.both(x.name), [q for q in posts if q.project == x.id]) for x in p.c.projects]
+    groups.append((p.t("blog_other"), [q for q in posts if q.project not in known]))
+    folders = ""
+    for name, mine in groups:
+        rows = ""
+        for q in sorted(mine, key=lambda q: (q.kind != "intro", q.date, q.slug)):
+            label = p.t("blog_kind_intro") if q.kind == "intro" else _text(q, "title")
+            here = ' aria-current="page"' if q.slug == current.slug else ""
+            rows += f'<li><a href="{q.slug}.html"{here}>{label}</a></li>'
+        if rows:
+            folders += f'<li><span class="folder">{name}</span><ul>{rows}</ul></li>'
+    return (f'<nav class="box side" aria-label="Blog">'
+            f'<button type="button" class="tree-toggle" aria-expanded="false" aria-controls="tree">'
+            f'<span><span aria-hidden="true">☰ </span>{p.t("blog_projects")}</span></button>'
+            f'<div class="tree" id="tree"><a class="all" href="./">{p.t("blog_all")}</a>'
+            f'<ul>{folders}</ul></div></nav>')
 
 
 def render_post(content: Content, post: Post, c: Chrome, posts: list[Post] | None = None) -> str:
@@ -526,8 +535,7 @@ def render_post(content: Content, post: Post, c: Chrome, posts: list[Post] | Non
 {_links(p, post)}
 {body}{code}
 </article>"""
-    if project:
-        main += _more(p, post, project, posts or [post])
+    main = f'{_tree(p, post, posts or [post])}\n<div class="col">\n{main}\n</div>'
     return _shell(c, title=f"{post.title} | Vitor Pinheiro", description=post.summary,
                   url=f"{c.site}blog/{post.slug}.html", og_type="article", image=image,
                   meta=(f'\n<meta property="og:image:width" content="{share.SIZE[0]}">'
@@ -535,7 +543,7 @@ def render_post(content: Content, post: Post, c: Chrome, posts: list[Post] | Non
                         f'\n<meta property="og:image:alt" content="{esc(image_alt)}">'
                         f'\n<meta property="article:published_time" content="{post.date}">{modified}'
                         f'\n<script type="application/ld+json">{_json_ld(post, c.site, image)}</script>'),
-                  main=main, skip_to="post", p=p)
+                  main=main, skip_to="post", p=p, layout=" with-tree")
 
 
 def _entry(p: Page, post: Post, projects: dict[str, Project]) -> str:
