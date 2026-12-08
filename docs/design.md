@@ -33,6 +33,7 @@ So the page leads with me and my projects, and the live rows make it feel curren
   Projects, Studying, Experience. My projects come right after who I am, on the first screen.
 - **Wide screens (900px and up):** two columns, at most 1000px wide. Left: trainer card, Favorites,
   latest post, Experience. Right: Lately, Projects, Studying. Nothing is pinned while scrolling.
+- The trainer card's contact icons sit centred under it.
 - Every role in Experience starts closed. An open one is a wall of text on a phone and left the right
   column ending far above the left.
 - The code writes sections in the wide-screen order, and CSS `order` rearranges it on

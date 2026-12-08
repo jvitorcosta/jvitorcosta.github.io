@@ -307,8 +307,9 @@ h1.name .zh, .h .zh {
   text-decoration: none;
   cursor: pointer;
 }
-/* The trainer's contact links are square icon buttons; on a phone TALK, when Ask Vitor is on,
+/* The trainer's contact links are square icon buttons, centred in the card; on a phone TALK, when Ask Vitor is on,
    takes a full row above them. */
+#trainer .links { justify-content: center; }
 #trainer .links a { justify-content: center; width: 48px; min-height: 48px; padding: 0; }
 #trainer .links a img { width: 40px; height: 40px; margin: 0; }
 @media (max-width: 420px) {
