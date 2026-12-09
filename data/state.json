@@ -43,7 +43,7 @@
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-08T18:30:25Z",
+      "pushed": "2026-12-09T13:42:48Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Don Toliver",
-    "cover": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
-    "playing": false,
-    "title": "War Hero",
-    "url": "https://open.spotify.com/track/6uDf5J5aa16WNSxFEVqH2E"
+    "artist": "Future",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02348af689eee674dec55c4086",
+    "playing": true,
+    "title": "All to Myself",
+    "url": "https://open.spotify.com/track/0lOQaZwX9AkAiSvObh4G70"
   },
   "updated": {
     "activity": "2026-12-09",
