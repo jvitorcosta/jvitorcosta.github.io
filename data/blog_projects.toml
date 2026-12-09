@@ -1,0 +1,43 @@
+# Projects on the blog, in card order. `id` is also the file name of the project's intro post
+# (blog/posts/<id>.md); other posts point at it with `project:`.
+# picture  optional; site-relative path. Without one the card shows `emoji`.
+
+[[project]]
+id = "car-cyberdeck"
+name_en = "Car Cyberdeck"
+name_pt = "Car Cyberdeck"
+blurb_en = "Car tech I build into my Honda City"
+blurb_pt = "Tecnologia que eu coloco no meu Honda City"
+picture = "assets/party/car-cyberdeck.jpg"
+
+[[project]]
+id = "solvedor"
+name_en = "SolvedOR"
+name_pt = "SolvedOR"
+blurb_en = "My thesis: a solver you write to like a textbook"
+blurb_pt = "Meu TCC: um solver que lê o problema como no livro"
+picture = "blog/images/solvedor/chart.png"
+
+[[project]]
+id = "garmin-watchfaces"
+name_en = "Watch faces"
+name_pt = "Mostradores"
+blurb_en = "Faces and a scoreboard for my Garmin"
+blurb_pt = "Mostradores e um placar pro meu Garmin"
+picture = "blog/images/pokeface-fr255.jpg"
+
+[[project]]
+id = "open-radars-manaus"
+name_en = "Open Radars"
+name_pt = "Open Radars"
+blurb_en = "An open map of Manaus speed cameras"
+blurb_pt = "Um mapa aberto dos radares de Manaus"
+picture = "assets/party/open-radars-manaus-map.svg"
+
+[[project]]
+id = "resume-as-code"
+name_en = "Resume as code"
+name_pt = "Currículo como código"
+blurb_en = "My resume kept like software"
+blurb_pt = "Meu currículo cuidado como software"
+emoji = "📄"

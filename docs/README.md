@@ -8,7 +8,7 @@ comes from, how it is published, how to change it, and why it is the way it is.
 | [architecture.md](architecture.md) | how one build turns data files and live sources into `index.html`, module by module |
 | [sources.md](sources.md) | every outside service the page reads (Spotify, Letterboxd, MyAnimeList, Goodreads, Strava, GitHub): the endpoint, the login, what is kept and how a row is chosen |
 | [deploy.md](deploy.md) | the GitHub Actions workflow, the schedule, the `state` branch, Pages, secrets and the stale-source alert |
-| [content.md](content.md) | how to edit text, add a favorite tile or a project row, change links, draw an icon, refresh the case pages |
+| [content.md](content.md) | how to edit text, add a favorite tile or a project row, change links, draw an icon, write a blog post |
 | [design.md](design.md) | the rules behind the look and the copy: layout, palettes, languages, privacy, accessibility, card wording |
 
 Short version:

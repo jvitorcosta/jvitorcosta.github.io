@@ -101,9 +101,9 @@ One-time setup:
 Without the secrets, or until Strava first answers, the row comes from `data/activity.toml`.
 If Strava stops answering for a week (a revoked app, say), the run turns red like any other source.
 
-## The case pages come from another repo
+## Some files come from another repo
 
-`projects/*.html`, `projects/images/`, `privacy.html`, `data/jobs.json`, `og-image.png`,
+`projects/*.html` (redirects to the blog), `privacy.html`, `data/jobs.json`, `og-image.png`,
 `favicon.svg`, `sitemap.xml` and `robots.txt` are generated in
 [curriculum-vitae](https://github.com/jvitorcosta/curriculum-vitae) and copied in, then
 committed here through a PR. How to refresh them is in [content.md](content.md).

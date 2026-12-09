@@ -8,7 +8,7 @@ My corner of the internet: who I am, what I'm listening to, watching and reading
 
 ## What's on the page
 
-- **Favorites:** the projects I'm proudest of, as tiles, each linking to a case study or its repo.
+- **Favorites:** the projects I'm proudest of, as tiles, each linking to its blog post or its repo.
 - **Lately:** the last song on Spotify, film on Letterboxd, anime on MyAnimeList, book on Goodreads and activity on Strava, refreshed every 4 hours.
 - **Projects:** my other public GitHub repos, a few pinned first, pulled from the GitHub API.
 - **Experience:** a one-line summary and the roles I've had.
@@ -25,7 +25,7 @@ A small Python package (`homepage/`, standard library only) renders a single sta
 4. The page is published straight to GitHub Pages. What the build must remember between runs lives on the `state` branch, never on `main`.
 5. A source that stays quiet for over a week turns the run red, so I get an email.
 
-The project case pages in `projects/` are generated from my [curriculum-vitae](https://github.com/jvitorcosta/curriculum-vitae) repo and copied in.
+Each project's write-up is a post in `blog/posts/`; the old `projects/` addresses redirect to them.
 
 Everything in detail, from each data source to the design rules, is in [docs/](docs/README.md).
 

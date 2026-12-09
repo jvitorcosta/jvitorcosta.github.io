@@ -376,10 +376,9 @@ def test_pc_box_without_extra_repos_has_no_more_row(tmp_path):
 
 
 def test_pc_box_links_case_study_and_live_demo(tmp_path):
-    (tmp_path / "projects").mkdir()
-    (tmp_path / "projects" / "solvedor.html").write_text("x")
+    _case_page(tmp_path, "solvedor")
     box = section(render(tmp_path), "pc-box", "work")
-    assert 'href="projects/solvedor.html"' in box
+    assert 'href="blog/solvedor.html"' in box
     assert 'href="https://solvedor.app"' in box
     assert esc(STRINGS["en"]["try_it"]) in box
     assert 'href="https://github.com/jvitorcosta/ask-vitor"' in box
@@ -387,10 +386,9 @@ def test_pc_box_links_case_study_and_live_demo(tmp_path):
 
 
 def test_party_links(tmp_path):
-    (tmp_path / "projects").mkdir()
-    (tmp_path / "projects" / "car-cyberdeck.html").write_text("x")
+    _case_page(tmp_path, "car-cyberdeck")
     party = section(render(tmp_path), "party", "right-now")
-    assert '<a class="mon" href="projects/car-cyberdeck.html"' in party
+    assert '<a class="mon" href="blog/car-cyberdeck.html"' in party
     assert '<a class="mon" href="https://github.com/jvitorcosta/garmin-watchfaces"' in party
     assert "🚗" in party and 'src="https://x/w.jpg"' in party
     assert ">DAILY<" in party
@@ -521,8 +519,10 @@ def test_vendored_icons_are_plain_svgs():
 
 
 def _case_page(tmp_path, slug):
-    (tmp_path / "projects").mkdir(exist_ok=True)
-    (tmp_path / "projects" / f"{slug}.html").write_text("x")
+    """A project's intro post: the homepage links to it."""
+    (tmp_path / "blog" / "posts").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "blog" / "posts" / f"{slug}.md").write_text(
+        "---\ntitle: T\ndate: 2026-01-01\nsummary: S\n---\n\nx\n", encoding="utf-8")
 
 
 def test_pc_box_case_field_links_the_case_page_and_keeps_github_and_try(tmp_path):
@@ -531,7 +531,7 @@ def test_pc_box_case_field_links_the_case_page_and_keeps_github_and_try(tmp_path
     repos = [repo("or-solver", "desc", "https://solvedor.app")]
     box = section(render(tmp_path, c=content(pc_box=texts), repos=repos), "pc-box", "work")
     row = re.search(r'<div class="repo">(.*?)</div>', box, re.S).group(1)
-    assert row.startswith('<a href="projects/solvedor.html"><b>or-solver</b><span>')
+    assert row.startswith('<a href="blog/solvedor.html"><b>or-solver</b><span>')
     assert 'href="https://github.com/jvitorcosta/or-solver"' in row
     assert 'href="https://solvedor.app"' in row
 
@@ -540,7 +540,7 @@ def test_pc_box_case_field_without_the_page_links_github(tmp_path):
     texts = {"or-solver": {"en": "a", "pt": "b", "case": "solvedor"}}
     box = section(render(tmp_path, c=content(pc_box=texts), repos=[repo("or-solver")]),
                   "pc-box", "work")
-    assert "projects/solvedor.html" not in box
+    assert "blog/solvedor.html" not in box
     assert box.count('href="https://github.com/jvitorcosta/or-solver"') == 1
 
 
@@ -549,14 +549,20 @@ def test_pc_box_case_field_must_be_a_plain_slug(tmp_path):
     texts = {"or-solver": {"en": "a", "pt": "b", "case": "../solvedor"}}
     box = section(render(tmp_path, c=content(pc_box=texts), repos=[repo("or-solver")]),
                   "pc-box", "work")
-    assert "projects/" not in box
+    assert "blog/" not in box
+
+
+def test_a_broken_intro_is_not_linked(tmp_path):
+    _case_page(tmp_path, "solvedor")
+    (tmp_path / "blog" / "posts" / "solvedor.md").write_text("no header\n", encoding="utf-8")
+    assert "blog/solvedor.html" not in render(tmp_path)
 
 
 def test_work_links_the_resume_case_page_when_it_exists(tmp_path):
     assert "resume-as-code" not in section(render(tmp_path), "work")
     _case_page(tmp_path, "resume-as-code")
     work = section(render(tmp_path), "work")
-    assert ('<a href="projects/resume-as-code.html"><span lang="en">How my resume is built</span>'
+    assert ('<a href="blog/resume-as-code.html"><span lang="en">How my resume is built</span>'
             '<span lang="pt">Como meu currículo é feito</span> ›</a>') in work
 
 

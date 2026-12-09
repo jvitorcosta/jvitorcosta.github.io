@@ -21,7 +21,7 @@ So the page leads with me and my projects, and the live rows make it feel curren
   system colour scheme; and Mandarin (`night` in the code): rice-paper boxes with bronze-gold
   borders, ink-brown text and cinnabar links on a lacquer-red page, to go with the Chinese name
   and subtitles. Mandarin replaced the purple-grey Night Menu and kept its code name, so saved
-  choices and the case pages still work. A white palette existed and was removed: fewer palettes
+  choices and the other pages still work. A white palette existed and was removed: fewer palettes
   means fewer colours to keep accessible.
 - **Section headings** are 16px pixel caps with a ▶ before them and a Chinese subtitle after,
   matching the Chinese name on the trainer card: FAVORITES 最爱, LATELY 最近, PROJECTS 项目,
@@ -43,6 +43,14 @@ So the page leads with me and my projects, and the live rows make it feel curren
 - The latest post's card is short: no label under the BLOG heading, and the summary stops at two lines.
 - A Lately row says "Updated" only when its source has been quiet for 3 days or more.
 - Favorites is a 2×2 grid of 4 tiles. A fifth project goes to Projects, not to a lonely tile.
+
+## Blog
+
+- The index shows the projects first, as cards, then every post by date under year headings.
+- A project's intro is its home. Every post page has the project tree beside the text, all open
+  (a phone folds it behind a "Projects" button): nested lists in a `nav`, not an ARIA tree.
+- One h1 per page, left-aligned text in a narrow column; the pixel font only on titles and section
+  headings.
 
 ## Print
 

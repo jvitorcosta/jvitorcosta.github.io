@@ -27,6 +27,16 @@ class PartyMember:
 
 
 @dataclass(frozen=True)
+class Project:
+    """A project on the blog; its id is also the file name of its intro post."""
+    id: str
+    name: dict[str, str]
+    blurb: dict[str, str]
+    picture: str = ""  # site-relative; without one the card shows the emoji
+    emoji: str = ""
+
+
+@dataclass(frozen=True)
 class Job:
     title: str
     company: str
@@ -73,6 +83,7 @@ class Content:
     about: list[AboutFact] = field(default_factory=list)
     study: list[StudyTopic] = field(default_factory=list)
     study_updated: str = ""
+    projects: list[Project] = field(default_factory=list)
 
 
 def _toml(path: Path) -> dict:
@@ -217,6 +228,13 @@ def _member(d: dict) -> PartyMember:
     )
 
 
+def load_projects(root: Path) -> list[Project]:
+    """data/blog_projects.toml, in card order."""
+    return [Project(d["id"], {lang: d[f"name_{lang}"] for lang in LANGS},
+                    {lang: d[f"blurb_{lang}"] for lang in LANGS}, d.get("picture", ""), d.get("emoji", ""))
+            for d in _toml(Path(root) / "data" / "blog_projects.toml").get("project", [])]
+
+
 def _job_details(path: Path) -> dict[str, tuple[tuple[str, tuple[str, ...]], ...]]:
     """experience.json: {company: [{"heading": "", "items": ["…"]}]}. A broken file means no
     details (the roles still show), with a warning."""
@@ -254,4 +272,5 @@ def load_content(root: Path) -> Content:
         about=_about(data / "about.toml"),
         study=study,
         study_updated=study_updated,
+        projects=load_projects(root),
     )

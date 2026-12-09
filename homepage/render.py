@@ -52,9 +52,7 @@ TRAINER_LINKS = (("instagram", "Instagram"), ("github", "GitHub"),
 def _member_url(m: PartyMember, repos: dict[str, Repo], site_root: Path) -> str:
     if m.url:
         return safe_url(m.url)
-    if (site_root / "projects" / f"{m.repo}.html").exists():
-        return f"projects/{m.repo}.html"
-    return safe_url(repos[m.repo].url)
+    return _intro_page(m.repo, site_root) or safe_url(repos[m.repo].url)
 
 
 def _party(p: Page, repos: list[Repo], site_root: Path) -> str:
@@ -78,16 +76,21 @@ def _party(p: Page, repos: list[Repo], site_root: Path) -> str:
             f'<div class="party">{"".join(tiles)}</div></section>')
 
 
-def _case_page(slug: str, site_root: Path) -> str:
-    """projects/<slug>.html when that page is in the site, else ""."""
-    if CASE_SLUG.fullmatch(slug) and (site_root / "projects" / f"{slug}.html").exists():
-        return f"projects/{slug}.html"
-    return ""
+def _intro_page(slug: str, site_root: Path) -> str:
+    """blog/<slug>.html when the post of that name (a project's intro) loads, else ""."""
+    source = site_root / "blog" / "posts" / f"{slug}.md"
+    if not CASE_SLUG.fullmatch(slug) or not source.exists():
+        return ""
+    try:
+        blog.parse_post(source.read_text(encoding="utf-8"), slug)
+    except (blog.BlogError, OSError, UnicodeDecodeError):
+        return ""  # load_posts warns about it and writes no page, so nothing links to it
+    return f"blog/{slug}.html"
 
 
 def _repo(p: Page, r: Repo, site_root: Path) -> str:
     text = p.c.pc_box.get(r.name, {})
-    case = _case_page(text.get("case", ""), site_root) or _case_page(r.name, site_root)
+    case = _intro_page(text.get("case", ""), site_root) or _intro_page(r.name, site_root)
     github = safe_url(r.url)
     href = case or github
     if text.get("en") and text.get("pt"):
@@ -320,11 +323,13 @@ def _writing(p: Page, posts: list[Post]) -> str:
     when = blog._long_date(p, post.date)
     # Decorative, like the covers in Lately: the row's text already names the post.
     shot = f'<img class="th shot" src="blog/{esc(post.cover)}" alt="" loading="lazy">' if post.cover else ""
+    texts = {"en": post.summary, "pt": post.pt.summary} if post.pt else {"en-US": post.summary}
+    summary = "".join(f'<span class="sum" lang="{lang}">{esc(clip(text, 140))}</span>' for lang, text in texts.items())
     return (f'<section class="box" id="writing"><h2 class="h px"><span>{ARROW}{p.t("blog")}{p.zh("blog")}</span>'
             f'<a href="blog/">{p.t("blog_all")}</a></h2>'
             f'<ul class="menu"><li><a class="row" href="blog/{post.slug}.html">{shot}<div class="body">'
-            f'<span class="t" lang="en-US">{esc(post.title)}</span>{when} · {minutes}<br>'
-            f'<span class="sum" lang="en-US">{esc(clip(post.summary, 140))}</span></div></a></li></ul></section>')
+            f'<span class="t">{blog._text(post, "title")}</span>{when} · {minutes}<br>'
+            f'{summary}</div></a></li></ul></section>')
 
 
 def _print_contacts(p: Page) -> str:
@@ -398,7 +403,7 @@ def _work(p: Page, site_root: Path) -> str:
     buttons = ((f'<a class="primary" href="{esc(pdf)}">{p.t("resume")}</a>' if pdf else "")
                + (f'<a href="{esc(linkedin)}">LinkedIn ›</a>' if linkedin else ""))
     link = f'<div class="links">{buttons}</div>' if buttons else ""
-    resume = _case_page(RESUME_CASE, site_root)
+    resume = _intro_page(RESUME_CASE, site_root)
     if resume:
         link += f'<p class="small aside"><a href="{resume}">{p.t("resume_case")} ›</a></p>'
     return (f'<section class="box" id="work"><h2 class="h px"><span>{ARROW}{p.t("work")}{p.zh("work")}</span></h2>'
@@ -490,13 +495,13 @@ def _blog_chrome(content: Content) -> blog.Chrome:
     return blog.Chrome(SITE, _top(blog_href="./"), _footer(Page(content), base="../"), THEME_COLOR["nu"], EARLY_PALETTE)
 
 
-def render_blog_post(content: Content, post: Post) -> str:
+def render_blog_post(content: Content, post: Post, posts: list[Post] | None = None) -> str:
     """blog/<slug>.html: the post inside the same top bar, footer and palettes as the other pages."""
-    return blog.render_post(content, post, _blog_chrome(content))
+    return blog.render_post(content, post, _blog_chrome(content), posts)
 
 
 def render_blog_index(content: Content, posts: list[Post]) -> str:
-    """blog/index.html: every post, newest first, posts then fragments."""
+    """blog/index.html: the projects, then every post by year."""
     return blog.render_index(content, posts, _blog_chrome(content))
 
 

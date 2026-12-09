@@ -21,7 +21,7 @@ homepage/  (Python 3.12, standard library only)
 index.html, 404.html, knowledge.json, assets/live/   built files, never committed
         │
         ▼
-assets/site.css, assets/site.js      styles and the small browser script, shared with the case pages
+assets/site.css, assets/site.js      styles and the small browser script, shared with the blog
 ```
 
 There are no third-party Python packages and no SDKs. Each service is reached with
@@ -101,7 +101,7 @@ How each section decides what to show:
   buttons from `data/links.toml` (an empty link is left out). Experience ends with a filled
   Resume (PDF) button (`resume` link) next to LinkedIn.
 - **Favorites:** the tiles in `data/party.toml`, in file order. A tile links to its `url` if set,
-  else to `projects/<repo>.html` when that case page exists, else to the GitHub repo. A tile
+  else to `blog/<repo>.html` when the blog has that project's intro, else to the GitHub repo. A tile
   whose repo is not in the GitHub list and has no `url` is skipped with a warning.
 - **Lately:** song, film, anime, book, activity, in that order; a row with no data is left out. A row whose source has not
   answered for 3 days or more says since when.
@@ -109,10 +109,10 @@ How each section decides what to show:
 - **Projects:** my public repos minus the ones already shown as Favorites. Pinned rows from
   `data/pc_box.toml` come first in file order, then the rest newest-pushed first, with coursework
   (`tag = "uni"` or `"course"`) last. Only the first 5 show (`PC_BOX_ROWS`), then a
-  "+ n more" link to GitHub. A row's name links to its case page when there is one, with a
+  "+ n more" link to GitHub. A row's name links to its project's intro post when there is one, with a
   separate "GitHub ›" link; a repo with a homepage set on GitHub gets "try it ›".
 - **Experience:** one line per role from `data/jobs.json` (title, company, dates in the page's
-  language), a LinkedIn button and a link to the resume case page.
+  language), a LinkedIn button and a link to the resume intro post.
 - **Footer:** where the data comes from and how often the page refreshes.
 
 The `<head>` carries the title and description from `strings.toml`, Open Graph tags with
@@ -156,7 +156,7 @@ Every `localStorage` access is inside `try`, since private windows can throw.
 
 `markup.versioned(path)` adds `?v=<8-character hash of the file>` to `site.css`, `site.js`, `ask.js`, the
 icons and `og-image.png`, so a browser fetches a new copy as soon as the file changes. The hash
-ignores CRLF vs LF, so a Windows build and the Linux runner agree. The case pages come from
+ignores CRLF vs LF, so a Windows build and the Linux runner agree. The redirects from the old project pages and the privacy page come from
 another repo but compute the same hash, and a test fails when they point at an old one.
 
 ## Tests
@@ -172,7 +172,7 @@ uv run --python 3.12 --group dev pytest
 | `test_<source>.py` | each source's parsing and errors, against saved real answers in `tests/fixtures/` (Spotify and GitHub use inline ones) |
 | `test_render.py` | section order, rows, links, both languages, headings, escaping |
 | `test_content.py` | reading `data/`, bad files |
-| `test_assets.py` | palette contrast (WCAG AA), self-hosted fonts, storage guards, Spotify timeout and cover rules (with Node), case-page asset hashes, layout rules |
+| `test_assets.py` | palette contrast (WCAG AA), self-hosted fonts, storage guards, Spotify timeout and cover rules (with Node), copied-page asset hashes, layout rules |
 | `test_images.py` | picture caching and pruning |
 | `test_workflow.py` | the workflow's state-branch logic, run as real shell against temp git repos |
 
@@ -180,12 +180,14 @@ No test calls the real services: sources take a `get` function, and tests pass a
 
 ## Blog posts
 
-`homepage/blog.py` turns `blog/posts/<slug>.md` into `blog/<slug>.html` (generated, git-ignored like `index.html`). See `docs/blog-plan-2026-11.md` for the plan; this is step 1, the post page.
+`homepage/blog.py` turns `blog/posts/<slug>.md` into `blog/<slug>.html` (generated, git-ignored like `index.html`). `docs/blog-plan-2026-11.md` is the first plan; `docs/superpowers/specs/2026-12-08-blog-by-project-design.md` is how it is organised now.
 
-- A post starts with a `---` header (`title`, `date`, `summary` required; `updated`, `lane` post or fragment, `tags` like `[garmin, monkey-c]`, `cover` with `cover_alt` optional), then markdown.
+- A post starts with a `---` header (`title`, `date`, `summary` required; `updated`, `project`, `kind` intro or update, `tags` like `[garmin, monkey-c]`, `cover` with `cover_alt`, `role`, and the links `code`, `demo`, `embed`, `pdf` optional), then markdown.
+- Projects are listed in `data/blog_projects.toml`, in card order. A project's intro is the post whose file has the project's id; any other post with that `project` is an update. The index shows a card per project that has an intro, then every post by year; a post page has a tree of every project and its posts.
+- `<slug>.pt.md` holds a post's Portuguese `title`, `summary`, `role`, `cover_alt` and body; the page then switches with the language button.
 - The converter supports `##` and `###` headings, paragraphs, flat bullet or numbered lists, block quotes, fenced code with a language, an image alone on a line (alt text required, optional "caption"), and inline `code`, **bold**, *italic* and links. Anything else (raw HTML, tables, nested lists, `#` titles, links that are not http(s), mailto or relative, images outside `blog/`) fails with `file:line`; the build reports the post and leaves it out, like a source that fails.
-- Everything is escaped, never passed through. The post body is `lang="en-US"` so it shows on the Portuguese page too; the top bar, labels and footer are bilingual as elsewhere.
+- Everything is escaped, never passed through. A post without a translation is `lang="en-US"` so it shows on the Portuguese page too; the top bar, labels and footer are bilingual as elsewhere.
 - Pages sit in `blog/`, so asset paths start with `../`. Images go in `blog/images/` and are referenced as `images/name.png`.
-- `tests/fixtures/blog/sample-post.md` has every construct and is used only by the tests; there are no real posts yet.
+- `tests/fixtures/blog/sample-post.md` has every construct and is used only by the tests.
 - Each post page carries `BlogPosting` JSON-LD (headline, summary, `datePublished` and `dateModified` matching the dates shown, author, keywords). The build also writes `blog/index.html`, `blog/feed.xml` (Atom) and `sitemap-blog.xml` (the index and each post with its last change; written even with no posts so `robots.txt`, which lists it next to `sitemap.xml`, never points at nothing). The main `sitemap.xml` and `robots.txt` come from curriculum-vitae, whose generator writes the same two `Sitemap:` lines.
 - Share image: each post has `blog/share/<slug>.png` (1200 x 630, title and date in the Purpura palette), used for `og:image` and the JSON-LD `image`, with width, height and alt. CI has no image library, so `python -m tools.share_images` draws it with a local Chrome and the PNG is committed; run it after adding a post or changing its title or date (a test fails otherwise). The PNG carries the fingerprint of its card: a stale one is reported and the home image is shared instead. The `cover` stays on the page only.

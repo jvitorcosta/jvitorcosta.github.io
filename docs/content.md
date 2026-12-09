@@ -46,10 +46,10 @@ name_en = "Watch faces"
 name_pt = "Mostradores"
 blurb_en = "Faces I code for my Garmin"
 blurb_pt = "Mostradores que eu programo pro Garmin"
-url = "projects/…html"            # optional, see below
+url = "blog/….html"            # optional, see below
 ```
 
-- **Where it links:** `url` if set, else `projects/<repo>.html` when that case page exists,
+- **Where it links:** `url` if set, else `blog/<repo>.html` when the blog has that project's intro,
   else the GitHub repo.
 - **Picture:** a remote picture is downloaded at build time like every cover, so it must be
   `.jpg`, `.png` or `.webp`. A local file goes in `assets/party/` (the Open Radars map there is
@@ -75,7 +75,7 @@ tag = "ai"                        # ai, data, tool, gadget, uni or course
 pin = true                        # optional: pinned rows lead, in file order
 en = "a bot about me on my own PC that says when it doesn't know"
 pt = "um robô sobre mim no meu PC que admite quando não sabe"
-case = "ask-vitor"                # optional: projects/<case>.html when that page exists
+case = "ask-vitor"                # optional: blog/<case>.html when that post exists
 ```
 
 - Lines are cut at 60 characters, on a word, with "…", so keep them shorter.
@@ -126,11 +126,22 @@ git diff data/study-progress.json                                            # r
   unresolved link, a duplicate id, a topic without items or a Portuguese title): nothing is written.
 - Only the topic list in the roadmap note changes the bars. The tests use a fake vault, never mine.
 
-## Experience and the case pages
+## Blog posts and projects
 
-`data/jobs.json`, `projects/`, `privacy.html`, `og-image.png`, `sitemap.xml` and `robots.txt` are
+A post is a file in `blog/posts/` (the header is described in [architecture.md](architecture.md#blog-posts)).
+An update to a project sets `project: <id>`; a new project also needs an entry in
+`data/blog_projects.toml` and an intro named `<id>.md`. Add `<slug>.pt.md` for Portuguese. After
+adding a post or changing its title or date, draw its share image:
+
+```bash
+uv run --python 3.12 python -m tools.share_images
+```
+
+## Experience and the copied files
+
+`data/jobs.json`, `data/experience.json`, `projects/` (redirects), `privacy.html`, `og-image.png`, `sitemap.xml` and `robots.txt` are
 generated in [curriculum-vitae](https://github.com/jvitorcosta/curriculum-vitae) from its job
-files and `case-studies/*.md`. To change a role or a case page, change it there, then copy:
+files and resume. To change a role, change it there, then copy:
 
 ```bash
 cd ../curriculum-vitae
@@ -140,7 +151,7 @@ git checkout -- favicon.svg      # this site keeps its own pixel favicon
 git status                       # review, then open a PR here
 ```
 
-Re-copy also after any change to `assets/site.css` or `assets/site.js`: the case pages point at
+Re-copy also after any change to `assets/site.css` or `assets/site.js`: the privacy pages point at
 those files with a hash of their content, and `tests/test_assets.py` fails until they match.
 
 ## Icons: `tools/pixel_icons.py`

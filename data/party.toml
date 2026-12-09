@@ -2,7 +2,7 @@
 # repo     GitHub repo name under jvitorcosta
 # tag      small label on the tile (DAILY, WRIST, CITY...)
 # picture  optional; site-relative path or https URL. Without one the tile shows `emoji`.
-# url      optional; defaults to projects/<repo>.html when that page exists, else the GitHub repo.
+# url      optional; defaults to blog/<repo>.html when the blog has that project's intro, else the GitHub repo.
 
 [[member]]
 repo = "car-cyberdeck"
@@ -17,8 +17,8 @@ blurb_pt = "O cyberdeck do meu carro: painel do motor ao vivo, luzes no relógio
 [[member]]
 repo = "or-solver-streamlit"
 tag = "THESIS"
-picture = "projects/images/solvedor/chart.png"
-url = "projects/solvedor.html"
+picture = "blog/images/solvedor/chart.png"
+url = "blog/solvedor.html"
 emoji = "📈"
 name_en = "SolvedOR"
 name_pt = "SolvedOR"
