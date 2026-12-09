@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Ariana Grande",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02deec12a28d1e336c5052e9aa",
+    "artist": "Romeo Santos",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02ecd344b5091ef1a67f02c200",
     "playing": false,
-    "title": "Love Me Harder",
-    "url": "https://open.spotify.com/track/5J4ZkQpzMUFojo1CtAZYpn"
+    "title": "El Pañuelo",
+    "url": "https://open.spotify.com/track/3c7H5RL3H6jFgDTbMxGBe9"
   },
   "updated": {
-    "activity": "2026-12-08",
-    "anime": "2026-12-08",
-    "book": "2026-12-08",
-    "film": "2026-12-08",
-    "repos": "2026-12-08",
-    "song": "2026-12-08"
+    "activity": "2026-12-09",
+    "anime": "2026-12-09",
+    "book": "2026-12-09",
+    "film": "2026-12-09",
+    "repos": "2026-12-09",
+    "song": "2026-12-09"
   }
 }
