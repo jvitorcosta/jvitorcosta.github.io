@@ -40,25 +40,39 @@
   },
   "repos": [
     {
-      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
       "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-12-09T13:42:48Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
+      "name": "ask-vitor",
+      "pushed": "2026-12-10T16:23:57Z",
+      "url": "https://github.com/jvitorcosta/ask-vitor"
     },
     {
       "description": "Car tech for my Honda City: ESP32 touchscreens and a Garmin watch app that read live engine data over Bluetooth OBD-II (gauges, fuel use, range), drive the car's LED lights by touch, voice, gamepad or watch, and show Spotify as a Pokémon battle with synced lyrics",
       "homepage": "",
       "name": "car-cyberdeck",
-      "pushed": "2026-12-06T23:57:20Z",
+      "pushed": "2026-12-10T16:21:41Z",
       "url": "https://github.com/jvitorcosta/car-cyberdeck"
+    },
+    {
+      "description": "Copier template for new Python projects: uv, Ruff, strict mypy, pytest, pre-commit, CI on three OSes and a full Claude Code setup",
+      "homepage": "",
+      "name": "python-uv-claude-template",
+      "pushed": "2026-12-10T09:09:51Z",
+      "url": "https://github.com/jvitorcosta/python-uv-claude-template"
     },
     {
       "description": "Card-fraud model with SHAP-grounded LLM alert explanations and a deterministic grounding check",
       "homepage": "",
       "name": "fraud-alert-explainer",
-      "pushed": "2026-12-06T23:54:38Z",
+      "pushed": "2026-12-10T02:14:06Z",
       "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
+    },
+    {
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-09T13:42:48Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
@@ -75,25 +89,11 @@
       "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
     },
     {
-      "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
-      "homepage": "",
-      "name": "ask-vitor",
-      "pushed": "2026-12-05T16:46:19Z",
-      "url": "https://github.com/jvitorcosta/ask-vitor"
-    },
-    {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
       "homepage": "",
       "name": "car-can-lab",
       "pushed": "2026-12-03T21:07:41Z",
       "url": "https://github.com/jvitorcosta/car-can-lab"
-    },
-    {
-      "description": "Copier template for new Python projects: uv, Ruff, strict mypy, pytest, pre-commit, CI on three OSes and a full Claude Code setup",
-      "homepage": "",
-      "name": "python-uv-claude-template",
-      "pushed": "2026-11-26T09:11:13Z",
-      "url": "https://github.com/jvitorcosta/python-uv-claude-template"
     },
     {
       "description": "My Connect IQ apps for the Garmin Forerunner 255: a Pokémon Emerald battle face, a planet-of-the-day face and a volleyball scoreboard",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Floetry",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0274ba4c0d51c93c3d8c798e86",
+    "artist": "Alter Bridge",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d73fa7125044e0d80f12960d",
     "playing": false,
-    "title": "Say Yes",
-    "url": "https://open.spotify.com/track/2fE4MbwX3QGMzNaMjGVhtw"
+    "title": "Blackbird",
+    "url": "https://open.spotify.com/track/2o4AknH1hXnleCRW2rH45w"
   },
   "updated": {
     "activity": "2026-12-10",
