@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Future",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02348af689eee674dec55c4086",
-    "playing": true,
-    "title": "All to Myself",
-    "url": "https://open.spotify.com/track/0lOQaZwX9AkAiSvObh4G70"
+    "artist": "Floetry",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0274ba4c0d51c93c3d8c798e86",
+    "playing": false,
+    "title": "Say Yes",
+    "url": "https://open.spotify.com/track/2fE4MbwX3QGMzNaMjGVhtw"
   },
   "updated": {
-    "activity": "2026-12-09",
-    "anime": "2026-12-09",
-    "book": "2026-12-09",
-    "film": "2026-12-09",
-    "repos": "2026-12-09",
-    "song": "2026-12-09"
+    "activity": "2026-12-10",
+    "anime": "2026-12-10",
+    "book": "2026-12-10",
+    "film": "2026-12-10",
+    "repos": "2026-12-10",
+    "song": "2026-12-10"
   }
 }
