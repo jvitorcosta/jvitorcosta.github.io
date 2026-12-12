@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-04",
+    "date": "2026-12-11",
     "detail": "",
     "distance_km": null,
-    "emoji": "🏐",
-    "moving_min": 36,
-    "sport": "Volleyball",
-    "title": "Evening Volleyball",
-    "url": "https://www.strava.com/activities/21232343946"
+    "emoji": "🏃",
+    "moving_min": 20,
+    "sport": "Run",
+    "title": "Evening Run",
+    "url": "https://www.strava.com/activities/21313692984"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -30,15 +30,22 @@
   },
   "film": {
     "liked": true,
-    "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-230-0-345-crop.jpg?v=cc533700f8",
-    "rating": 5.0,
-    "review": "Sobrou nada pra chani 🫩",
-    "title": "Dune: Part Two",
-    "url": "https://letterboxd.com/zubu/film/dune-part-two/",
-    "watched": "2026-12-08",
-    "year": "2024"
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/6/3/1/2/5/1663125-blade-runner-2099-0-230-0-345-crop.jpg?v=b3a3a9a088",
+    "rating": 4.5,
+    "review": "Uma imersão muito completa na estética cyberpunk. Pausei cada frame das viagens de carro para entender a lógica dos cockpits e das telas. Sou tarado nisso: tudo é bem mais funcional do que ergonômico e tecnológico. Muito legal o conceito de tecnologia mais analógica: quase não se vê touchscreen, só botões físicos. O plot talvez tenha sido subaproveitado. Não gostei do núcleo antagonista nem do irmão dela; um casting mais blockbuster poderia ter ajudado. A atmosfera cyberpunk e a trilha sonora estão em outro nível: 10/10. Acho que vai ser avaliada no mesmo nível dos longas, mas, considerando como série, achei tudo bem redondo. O universo cyberpunk pode explorar o offworld ou um núcleo fora dos EUA agora (o México foi só um taste).",
+    "title": "Blade Runner 2099",
+    "url": "https://letterboxd.com/zubu/film/blade-runner-2099/",
+    "watched": "2026-12-11",
+    "year": "2026"
   },
   "repos": [
+    {
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-11T19:14:35Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
+    },
     {
       "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
       "homepage": "",
@@ -66,13 +73,6 @@
       "name": "fraud-alert-explainer",
       "pushed": "2026-12-10T02:14:06Z",
       "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
-    },
-    {
-      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
-      "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-12-09T13:42:48Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Duquesa",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02862efcc2a1558cd0016e4e5d",
+    "artist": "Ariana Grande",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02deec12a28d1e336c5052e9aa",
     "playing": false,
-    "title": "TÃOQUENTE",
-    "url": "https://open.spotify.com/track/6pBCBQVA9FwLyUsKCkeCUZ"
+    "title": "Love Me Harder",
+    "url": "https://open.spotify.com/track/5J4ZkQpzMUFojo1CtAZYpn"
   },
   "updated": {
-    "activity": "2026-12-11",
-    "anime": "2026-12-11",
-    "book": "2026-12-11",
-    "film": "2026-12-11",
-    "repos": "2026-12-11",
-    "song": "2026-12-11"
+    "activity": "2026-12-12",
+    "anime": "2026-12-12",
+    "book": "2026-12-12",
+    "film": "2026-12-12",
+    "repos": "2026-12-12",
+    "song": "2026-12-12"
   }
 }
