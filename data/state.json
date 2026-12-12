@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "detail": "",
     "distance_km": null,
-    "emoji": "🏃",
-    "moving_min": 20,
-    "sport": "Run",
-    "title": "Evening Run",
-    "url": "https://www.strava.com/activities/21313692984"
+    "emoji": "🚴",
+    "moving_min": 21,
+    "sport": "Ride",
+    "title": "Morning Ride",
+    "url": "https://www.strava.com/activities/21319821118"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -39,6 +39,13 @@
     "year": "2026"
   },
   "repos": [
+    {
+      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
+      "homepage": "https://forecast-error-analysis.streamlit.app",
+      "name": "timeseries-analysis-streamlit",
+      "pushed": "2026-12-12T13:42:42Z",
+      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
+    },
     {
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
@@ -80,13 +87,6 @@
       "name": "or-solver-streamlit",
       "pushed": "2026-12-06T23:18:09Z",
       "url": "https://github.com/jvitorcosta/or-solver-streamlit"
-    },
-    {
-      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
-      "homepage": "https://forecast-error-analysis.streamlit.app",
-      "name": "timeseries-analysis-streamlit",
-      "pushed": "2026-12-06T21:54:31Z",
-      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Ariana Grande",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02deec12a28d1e336c5052e9aa",
+    "artist": "System Of A Down",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0207bc7d2a745636c356b4d0aa",
     "playing": false,
-    "title": "Love Me Harder",
-    "url": "https://open.spotify.com/track/5J4ZkQpzMUFojo1CtAZYpn"
+    "title": "Toxicity",
+    "url": "https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn"
   },
   "updated": {
     "activity": "2026-12-12",
