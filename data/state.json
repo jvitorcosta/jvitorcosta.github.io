@@ -3,11 +3,11 @@
     "date": "2026-12-12",
     "detail": "",
     "distance_km": null,
-    "emoji": "🚴",
-    "moving_min": 21,
-    "sport": "Ride",
-    "title": "Morning Ride",
-    "url": "https://www.strava.com/activities/21319821118"
+    "emoji": "🏐",
+    "moving_min": 186,
+    "sport": "Volleyball",
+    "title": "Afternoon Volleyball",
+    "url": "https://www.strava.com/activities/21325794333"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -30,12 +30,12 @@
   },
   "film": {
     "liked": true,
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/6/3/1/2/5/1663125-blade-runner-2099-0-230-0-345-crop.jpg?v=b3a3a9a088",
-    "rating": 4.5,
-    "review": "Uma imersão muito completa na estética cyberpunk. Pausei cada frame das viagens de carro para entender a lógica dos cockpits e das telas. Sou tarado nisso: tudo é bem mais funcional do que ergonômico e tecnológico. Muito legal o conceito de tecnologia mais analógica: quase não se vê touchscreen, só botões físicos. O plot talvez tenha sido subaproveitado. Não gostei do núcleo antagonista nem do irmão dela; um casting mais blockbuster poderia ter ajudado. A atmosfera cyberpunk e a trilha sonora estão em outro nível: 10/10. Acho que vai ser avaliada no mesmo nível dos longas, mas, considerando como série, achei tudo bem redondo. O universo cyberpunk pode explorar o offworld ou um núcleo fora dos EUA agora (o México foi só um taste).",
-    "title": "Blade Runner 2099",
-    "url": "https://letterboxd.com/zubu/film/blade-runner-2099/",
-    "watched": "2026-12-11",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/3/6/9/1/1283691-focker-in-law-0-230-0-345-crop.jpg?v=a6a9003b74",
+    "rating": 4.0,
+    "review": "Filmasso no cinema, divertido, cheio de piadocas Ariana grande muito diva , linda, perfeita sem defeitos",
+    "title": "Focker In-Law",
+    "url": "https://letterboxd.com/zubu/film/focker-in-law/",
+    "watched": "2026-12-12",
     "year": "2026"
   },
   "repos": [
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "System Of A Down",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0207bc7d2a745636c356b4d0aa",
+    "artist": "Metro Boomin",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02c4fee55d7b51479627c31f89",
     "playing": false,
-    "title": "Toxicity",
-    "url": "https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn"
+    "title": "Trance (with Travis Scott & Young Thug)",
+    "url": "https://open.spotify.com/track/5wG3HvLhF6Y5KTGlK0IW3J"
   },
   "updated": {
-    "activity": "2026-12-12",
-    "anime": "2026-12-12",
-    "book": "2026-12-12",
-    "film": "2026-12-12",
-    "repos": "2026-12-12",
-    "song": "2026-12-12"
+    "activity": "2026-12-13",
+    "anime": "2026-12-13",
+    "book": "2026-12-13",
+    "film": "2026-12-13",
+    "repos": "2026-12-13",
+    "song": "2026-12-13"
   }
 }
