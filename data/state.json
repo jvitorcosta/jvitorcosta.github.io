@@ -43,7 +43,7 @@
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
-      "pushed": "2026-12-14T16:58:23Z",
+      "pushed": "2026-12-14T17:02:08Z",
       "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Ariana Grande",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0255b8f4c3458e256eca14f18f",
-    "playing": false,
-    "title": "safety net (feat. Ty Dolla $ign)",
-    "url": "https://open.spotify.com/track/14gkWVFMwdxBMyqBw1wmIg"
+    "artist": "Leon Thomas",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02eeb464ea9a23de21dd7aa4c9",
+    "playing": true,
+    "title": "NOT FAIR",
+    "url": "https://open.spotify.com/track/277K8GOv27Pq3qS4IKSRoW"
   },
   "updated": {
     "activity": "2026-12-14",
