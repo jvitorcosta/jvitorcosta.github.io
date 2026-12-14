@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "detail": "",
     "distance_km": null,
     "emoji": "🏐",
-    "moving_min": 186,
+    "moving_min": 2,
     "sport": "Volleyball",
-    "title": "Afternoon Volleyball",
-    "url": "https://www.strava.com/activities/21325794333"
+    "title": "Night Volleyball",
+    "url": "https://www.strava.com/activities/21338245649"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -40,18 +40,18 @@
   },
   "repos": [
     {
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-14T16:58:23Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
+    },
+    {
       "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
       "homepage": "https://forecast-error-analysis.streamlit.app",
       "name": "timeseries-analysis-streamlit",
       "pushed": "2026-12-12T13:42:42Z",
       "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
-    },
-    {
-      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
-      "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-12-11T19:14:35Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "OSA",
-    "cover": "https://i.scdn.co/image/ab67616d00001e027c4cf65bfd5288152c60e3b5",
+    "artist": "Ariana Grande",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0255b8f4c3458e256eca14f18f",
     "playing": false,
-    "title": "Intermission - Extended",
-    "url": "https://open.spotify.com/track/3lS5PxBLIWPIpkdowhGNbU"
+    "title": "safety net (feat. Ty Dolla $ign)",
+    "url": "https://open.spotify.com/track/14gkWVFMwdxBMyqBw1wmIg"
   },
   "updated": {
     "activity": "2026-12-14",
