@@ -40,6 +40,13 @@
   },
   "repos": [
     {
+      "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
+      "homepage": "https://solvedor.streamlit.app",
+      "name": "or-solver-streamlit",
+      "pushed": "2026-12-15T09:53:56Z",
+      "url": "https://github.com/jvitorcosta/or-solver-streamlit"
+    },
+    {
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
@@ -80,13 +87,6 @@
       "name": "fraud-alert-explainer",
       "pushed": "2026-12-10T02:14:06Z",
       "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
-    },
-    {
-      "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
-      "homepage": "https://solvedor.streamlit.app",
-      "name": "or-solver-streamlit",
-      "pushed": "2026-12-06T23:18:09Z",
-      "url": "https://github.com/jvitorcosta/or-solver-streamlit"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Leon Thomas",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02eeb464ea9a23de21dd7aa4c9",
-    "playing": true,
-    "title": "NOT FAIR",
-    "url": "https://open.spotify.com/track/277K8GOv27Pq3qS4IKSRoW"
+    "artist": "Ludwig Göransson",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0280443f416760ab0a2c44cd3f",
+    "playing": false,
+    "title": "You're a Creed",
+    "url": "https://open.spotify.com/track/4ZGv1NJogrgT4VWO3al1at"
   },
   "updated": {
-    "activity": "2026-12-14",
-    "anime": "2026-12-14",
+    "activity": "2026-12-15",
+    "anime": "2026-12-15",
     "book": "2026-12-14",
-    "film": "2026-12-14",
-    "repos": "2026-12-14",
-    "song": "2026-12-14"
+    "film": "2026-12-15",
+    "repos": "2026-12-15",
+    "song": "2026-12-15"
   }
 }
