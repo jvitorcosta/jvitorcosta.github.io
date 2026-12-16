@@ -40,18 +40,18 @@
   },
   "repos": [
     {
+      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
+      "homepage": "",
+      "name": "curriculum-vitae",
+      "pushed": "2026-12-16T20:23:44Z",
+      "url": "https://github.com/jvitorcosta/curriculum-vitae"
+    },
+    {
       "description": "SolvedOR: solve linear and integer programs written like a textbook, in the browser. Live at solvedor.streamlit.app",
       "homepage": "https://solvedor.streamlit.app",
       "name": "or-solver-streamlit",
       "pushed": "2026-12-15T09:53:56Z",
       "url": "https://github.com/jvitorcosta/or-solver-streamlit"
-    },
-    {
-      "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
-      "homepage": "",
-      "name": "curriculum-vitae",
-      "pushed": "2026-12-14T17:02:08Z",
-      "url": "https://github.com/jvitorcosta/curriculum-vitae"
     },
     {
       "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Bootsy Collins",
-    "cover": "https://i.scdn.co/image/ab67616d00001e023d62ae9f42a2668f141f684a",
+    "artist": "Mike WiLL Made-It",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02e8230123dfe625c953eabae2",
     "playing": false,
-    "title": "I'd Rather Be with You",
-    "url": "https://open.spotify.com/track/42rFOQqHmXf9IkdwVqkooK"
+    "title": "The Mantra (with Pharrell & Kendrick Lamar)",
+    "url": "https://open.spotify.com/track/74wpYGsVh2J13iAmmg1Uln"
   },
   "updated": {
     "activity": "2026-12-16",
