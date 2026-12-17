@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "The Weeknd",
-    "cover": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
-    "playing": true,
-    "title": "After Hours",
-    "url": "https://open.spotify.com/track/2p8IUWQDrpjuFltbdgLOag"
+    "artist": "Slaughter",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0240b90f1a11cfc3f4ec22610f",
+    "playing": false,
+    "title": "Fly To The Angels",
+    "url": "https://open.spotify.com/track/1KkKFxAOb4kDpWH8IeLa7A"
   },
   "updated": {
     "activity": "2026-12-17",
