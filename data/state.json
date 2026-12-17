@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Mike WiLL Made-It",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02e8230123dfe625c953eabae2",
-    "playing": false,
-    "title": "The Mantra (with Pharrell & Kendrick Lamar)",
-    "url": "https://open.spotify.com/track/74wpYGsVh2J13iAmmg1Uln"
+    "artist": "The Weeknd",
+    "cover": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+    "playing": true,
+    "title": "After Hours",
+    "url": "https://open.spotify.com/track/2p8IUWQDrpjuFltbdgLOag"
   },
   "updated": {
-    "activity": "2026-12-16",
-    "anime": "2026-12-16",
+    "activity": "2026-12-17",
+    "anime": "2026-12-17",
     "book": "2026-12-14",
-    "film": "2026-12-16",
-    "repos": "2026-12-16",
-    "song": "2026-12-16"
+    "film": "2026-12-17",
+    "repos": "2026-12-17",
+    "song": "2026-12-17"
   }
 }
