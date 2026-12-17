@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Mariah the Scientist",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0206dc36d24b15a6660b24e05a",
-    "playing": false,
-    "title": "Spread Thin",
-    "url": "https://open.spotify.com/track/4MbzauKV2ydtZZjLsPcuTF"
+    "artist": "Aerosmith",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f039d2a6afcfab0827bb9bc0",
+    "playing": true,
+    "title": "I Don't Want To Miss A Thing - From \"Armageddon\" Soundtrack",
+    "url": "https://open.spotify.com/track/5qlJg0Wbj3sslxfwiaRNpq"
   },
   "updated": {
     "activity": "2026-12-17",
