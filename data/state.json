@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "detail": "",
     "distance_km": null,
-    "emoji": "🏋️",
-    "moving_min": 65,
-    "sport": "WeightTraining",
-    "title": "Evening Weight Training",
-    "url": "https://www.strava.com/activities/21383261695"
+    "emoji": "🏃",
+    "moving_min": 8,
+    "sport": "Run",
+    "title": "Morning Run",
+    "url": "https://www.strava.com/activities/21388770830"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Alter Bridge",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02d73fa7125044e0d80f12960d",
+    "artist": "Kavinsky",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d6d8c2eaa1f9031b62f7a3f7",
     "playing": false,
-    "title": "Blackbird",
-    "url": "https://open.spotify.com/track/2o4AknH1hXnleCRW2rH45w"
+    "title": "Nightcall",
+    "url": "https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j"
   },
   "updated": {
     "activity": "2026-12-18",
