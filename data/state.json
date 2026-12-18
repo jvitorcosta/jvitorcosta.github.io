@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "detail": "",
     "distance_km": null,
-    "emoji": "💪",
-    "moving_min": 194,
-    "sport": "Workout",
-    "title": "Evening Workout",
-    "url": "https://www.strava.com/activities/21361388988"
+    "emoji": "🏋️",
+    "moving_min": 65,
+    "sport": "WeightTraining",
+    "title": "Evening Weight Training",
+    "url": "https://www.strava.com/activities/21383261695"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Aerosmith",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02f039d2a6afcfab0827bb9bc0",
-    "playing": true,
-    "title": "I Don't Want To Miss A Thing - From \"Armageddon\" Soundtrack",
-    "url": "https://open.spotify.com/track/5qlJg0Wbj3sslxfwiaRNpq"
+    "artist": "Sting",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02653b110d9560eb1656f4c583",
+    "playing": false,
+    "title": "Shape Of My Heart",
+    "url": "https://open.spotify.com/track/6CKoWCWAqEVWVjpeoJXyNH"
   },
   "updated": {
-    "activity": "2026-12-17",
-    "anime": "2026-12-17",
+    "activity": "2026-12-18",
+    "anime": "2026-12-18",
     "book": "2026-12-14",
-    "film": "2026-12-17",
-    "repos": "2026-12-17",
-    "song": "2026-12-17"
+    "film": "2026-12-18",
+    "repos": "2026-12-18",
+    "song": "2026-12-18"
   }
 }
