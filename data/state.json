@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Dreamville",
-    "cover": "https://i.scdn.co/image/ab67616d00001e027e4d9f2b77109ba3380662ba",
+    "artist": "Eurythmics",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02b63cf86e40fa66f81c6fc8d5",
     "playing": false,
-    "title": "Adonis Interlude (The Montage) (with J. Cole)",
-    "url": "https://open.spotify.com/track/5Mkbqot9JUaN5XhRgqITME"
+    "title": "Sweet Dreams (Are Made of This)",
+    "url": "https://open.spotify.com/track/6zIfdCmmhPCX0cMquBsC37"
   },
   "updated": {
-    "activity": "2026-12-18",
-    "anime": "2026-12-18",
+    "activity": "2026-12-19",
+    "anime": "2026-12-19",
     "book": "2026-12-14",
-    "film": "2026-12-18",
-    "repos": "2026-12-18",
-    "song": "2026-12-18"
+    "film": "2026-12-19",
+    "repos": "2026-12-19",
+    "song": "2026-12-19"
   }
 }
