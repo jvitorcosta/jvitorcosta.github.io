@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Vulgo FK",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02d7e6ac3704f854f9912b345e",
-    "playing": true,
-    "title": "FOGO E GASOLINA",
-    "url": "https://open.spotify.com/track/7p1GSxbkFdqcg4Wbgv8X6E"
+    "artist": "The Mamas & The Papas",
+    "cover": "https://i.scdn.co/image/ab67616d00001e0251b0ded91cc503d5e873562e",
+    "playing": false,
+    "title": "California Dreamin' - Mono Version",
+    "url": "https://open.spotify.com/track/6pwhPuPd4JEv4XeJDUpxBt"
   },
   "updated": {
-    "activity": "2026-12-19",
-    "anime": "2026-12-19",
+    "activity": "2026-12-20",
+    "anime": "2026-12-20",
     "book": "2026-12-14",
-    "film": "2026-12-19",
-    "repos": "2026-12-19",
-    "song": "2026-12-19"
+    "film": "2026-12-20",
+    "repos": "2026-12-20",
+    "song": "2026-12-20"
   }
 }
