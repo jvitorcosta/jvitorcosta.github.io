@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Culture Club",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02c7d7cdad0c2ffa5620129ee8",
+    "artist": "The Weeknd",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a",
     "playing": false,
-    "title": "Karma Chameleon - Remastered 2002",
-    "url": "https://open.spotify.com/track/2wSAWEYUHkt92X4SBAPqZE"
+    "title": "Die For You",
+    "url": "https://open.spotify.com/track/2LBqCSwhJGcFQeTHMVGwy3"
   },
   "updated": {
-    "activity": "2026-12-20",
-    "anime": "2026-12-20",
+    "activity": "2026-12-21",
+    "anime": "2026-12-21",
     "book": "2026-12-14",
-    "film": "2026-12-20",
-    "repos": "2026-12-20",
-    "song": "2026-12-20"
+    "film": "2026-12-21",
+    "repos": "2026-12-21",
+    "song": "2026-12-21"
   }
 }
