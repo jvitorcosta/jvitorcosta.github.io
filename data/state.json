@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Scorpions",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02926764eed4da16a86b9ce33e",
-    "playing": true,
-    "title": "Rock You Like A Hurricane",
-    "url": "https://open.spotify.com/track/58XWGx7KNNkKneHdprcprX"
+    "artist": "The Police",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02c8e97cafeb2acb85b21a777e",
+    "playing": false,
+    "title": "Every Breath You Take",
+    "url": "https://open.spotify.com/track/1JSTJqkT5qHq8MDJnJbRE1"
   },
   "updated": {
     "activity": "2026-12-23",
