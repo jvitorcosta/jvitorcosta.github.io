@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Kavinsky",
-    "cover": "https://i.scdn.co/image/ab67616d00001e028cc5da5394cb8ccd3646179a",
-    "playing": false,
-    "title": "Odd Look",
-    "url": "https://open.spotify.com/track/3Q6mwJseOFYBJ10d5CXp4o"
+    "artist": "Scorpions",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02926764eed4da16a86b9ce33e",
+    "playing": true,
+    "title": "Rock You Like A Hurricane",
+    "url": "https://open.spotify.com/track/58XWGx7KNNkKneHdprcprX"
   },
   "updated": {
-    "activity": "2026-12-22",
-    "anime": "2026-12-22",
+    "activity": "2026-12-23",
+    "anime": "2026-12-23",
     "book": "2026-12-14",
-    "film": "2026-12-22",
-    "repos": "2026-12-22",
-    "song": "2026-12-22"
+    "film": "2026-12-23",
+    "repos": "2026-12-23",
+    "song": "2026-12-23"
   }
 }
