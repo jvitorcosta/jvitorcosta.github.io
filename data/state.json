@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-18",
+    "date": "2026-12-24",
     "detail": "",
     "distance_km": null,
-    "emoji": "🏃",
-    "moving_min": 8,
-    "sport": "Run",
-    "title": "Morning Run",
-    "url": "https://www.strava.com/activities/21388770830"
+    "emoji": "🏋️",
+    "moving_min": 78,
+    "sport": "WeightTraining",
+    "title": "Morning Weight Training",
+    "url": "https://www.strava.com/activities/21456312480"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Eminem",
-    "cover": "https://i.scdn.co/image/ab67616d00001e026ca5c90113b30c3c43ffb8f4",
-    "playing": true,
-    "title": "Superman",
-    "url": "https://open.spotify.com/track/4woTEX1wYOTGDqNXuavlRC"
+    "artist": "Hikaru Utada",
+    "cover": "https://i.scdn.co/image/ab67616d00001e025d998a6de7354d31ce48941b",
+    "playing": false,
+    "title": "One Last Kiss",
+    "url": "https://open.spotify.com/track/5RhWszHMSKzb7KiXk4Ae0M"
   },
   "updated": {
     "activity": "2026-12-24",
