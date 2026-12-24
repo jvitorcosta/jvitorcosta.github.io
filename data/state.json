@@ -40,6 +40,13 @@
   },
   "repos": [
     {
+      "description": "Card-fraud model with SHAP-grounded LLM alert explanations and a deterministic grounding check",
+      "homepage": "",
+      "name": "fraud-alert-explainer",
+      "pushed": "2026-12-24T02:14:17Z",
+      "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
+    },
+    {
       "description": "My resume kept as code: one Markdown record, tailored resumes built from it as PDF and DOCX, a leak scan before every commit, and the case studies on my site",
       "homepage": "",
       "name": "curriculum-vitae",
@@ -80,13 +87,6 @@
       "name": "python-uv-claude-template",
       "pushed": "2026-12-10T09:09:51Z",
       "url": "https://github.com/jvitorcosta/python-uv-claude-template"
-    },
-    {
-      "description": "Card-fraud model with SHAP-grounded LLM alert explanations and a deterministic grounding check",
-      "homepage": "",
-      "name": "fraud-alert-explainer",
-      "pushed": "2026-12-10T02:14:06Z",
-      "url": "https://github.com/jvitorcosta/fraud-alert-explainer"
     },
     {
       "description": "Listen-only CAN bus toolkit with an ELM327 adapter: find the signals your car doesn't expose over OBD-II",
@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "KASINO",
-    "cover": "https://i.scdn.co/image/ab6742d3000053b7ed122449fdbc285079066354",
-    "playing": false,
-    "title": "Can't Get Over",
-    "url": "https://open.spotify.com/track/2Q7upOV9S1A8POL4xibFyl"
+    "artist": "Malía",
+    "cover": "https://i.scdn.co/image/ab67616d00001e026d6710de609fbdc6e5a39e45",
+    "playing": true,
+    "title": "Telefone Mudo",
+    "url": "https://open.spotify.com/track/7kG2dSPBCKJHYv2EKRwJge"
   },
   "updated": {
-    "activity": "2026-12-23",
-    "anime": "2026-12-23",
+    "activity": "2026-12-24",
+    "anime": "2026-12-24",
     "book": "2026-12-14",
-    "film": "2026-12-23",
-    "repos": "2026-12-23",
-    "song": "2026-12-23"
+    "film": "2026-12-24",
+    "repos": "2026-12-24",
+    "song": "2026-12-24"
   }
 }
