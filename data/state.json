@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Hikaru Utada",
-    "cover": "https://i.scdn.co/image/ab67616d00001e025d998a6de7354d31ce48941b",
+    "artist": "Guns N' Roses",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02d416bd077d77275fcf3785b3",
     "playing": false,
-    "title": "One Last Kiss",
-    "url": "https://open.spotify.com/track/5RhWszHMSKzb7KiXk4Ae0M"
+    "title": "Sweet Child O' Mine",
+    "url": "https://open.spotify.com/track/6Qz01oJluS8vI6nXaHn03t"
   },
   "updated": {
-    "activity": "2026-12-24",
-    "anime": "2026-12-24",
+    "activity": "2026-12-25",
+    "anime": "2026-12-25",
     "book": "2026-12-14",
-    "film": "2026-12-24",
-    "repos": "2026-12-24",
-    "song": "2026-12-24"
+    "film": "2026-12-25",
+    "repos": "2026-12-25",
+    "song": "2026-12-25"
   }
 }
