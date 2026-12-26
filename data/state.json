@@ -40,6 +40,13 @@
   },
   "repos": [
     {
+      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
+      "homepage": "https://forecast-error-analysis.streamlit.app",
+      "name": "timeseries-analysis-streamlit",
+      "pushed": "2026-12-26T13:42:35Z",
+      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
+    },
+    {
       "description": "Card-fraud model with SHAP-grounded LLM alert explanations and a deterministic grounding check",
       "homepage": "",
       "name": "fraud-alert-explainer",
@@ -59,13 +66,6 @@
       "name": "or-solver-streamlit",
       "pushed": "2026-12-15T09:53:56Z",
       "url": "https://github.com/jvitorcosta/or-solver-streamlit"
-    },
-    {
-      "description": "Streamlit app that shows where a daily forecast goes wrong: by series, weekday, holiday and benchmark",
-      "homepage": "https://forecast-error-analysis.streamlit.app",
-      "name": "timeseries-analysis-streamlit",
-      "pushed": "2026-12-12T13:42:42Z",
-      "url": "https://github.com/jvitorcosta/timeseries-analysis-streamlit"
     },
     {
       "description": "Ask questions about me: a FastAPI service where a small local LLM (Ollama) answers only from a knowledge base about me, with evals for grounding, refusals and latency",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Bruno Mars",
-    "cover": "https://i.scdn.co/image/ab67616d00001e021756c2022529aacfa98d2eb8",
-    "playing": false,
-    "title": "After Last Night (with Thundercat & Bootsy Collins)",
-    "url": "https://open.spotify.com/track/3jiKUMXqwEodB7gVv1RMZU"
+    "artist": "Sade",
+    "cover": "https://i.scdn.co/image/ab67616d00001e025e25e034e25258b356774c79",
+    "playing": true,
+    "title": "Smooth Operator - Single Version",
+    "url": "https://open.spotify.com/track/1Hv1VTm8zeOeybub15mA2R"
   },
   "updated": {
     "activity": "2026-12-26",
