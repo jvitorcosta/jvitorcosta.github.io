@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "detail": "",
     "distance_km": null,
     "emoji": "🏋️",
-    "moving_min": 78,
+    "moving_min": 100,
     "sport": "WeightTraining",
-    "title": "Morning Weight Training",
-    "url": "https://www.strava.com/activities/21456312480"
+    "title": "Lunch Weight Training",
+    "url": "https://www.strava.com/activities/21476399641"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "Sade",
-    "cover": "https://i.scdn.co/image/ab67616d00001e025e25e034e25258b356774c79",
-    "playing": true,
-    "title": "Smooth Operator - Single Version",
-    "url": "https://open.spotify.com/track/1Hv1VTm8zeOeybub15mA2R"
+    "artist": "Michael Sembello",
+    "cover": "https://i.scdn.co/image/ab67616d00001e020946d11271fa6083bc8ea769",
+    "playing": false,
+    "title": "Maniac - From \"Flashdance\"",
+    "url": "https://open.spotify.com/track/6kk07URPWTiRzULynSOVrs"
   },
   "updated": {
     "activity": "2026-12-26",
