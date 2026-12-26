@@ -11,13 +11,13 @@
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
-    "date": "2026-11-08",
-    "episode": 1,
+    "date": "2026-12-26",
+    "episode": 10,
     "episodes": 10,
-    "score": null,
+    "score": 10,
     "title": "Cyberpunk: Edgerunners",
     "url": "https://myanimelist.net/anime/42310/Cyberpunk__Edgerunners",
-    "watching": true
+    "watching": false
   },
   "book": {
     "author": "David Goggins",
