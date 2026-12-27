@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "detail": "",
     "distance_km": null,
     "emoji": "🏋️",
-    "moving_min": 100,
+    "moving_min": 61,
     "sport": "WeightTraining",
-    "title": "Lunch Weight Training",
-    "url": "https://www.strava.com/activities/21476399641"
+    "title": "Afternoon Weight Training",
+    "url": "https://www.strava.com/activities/21490955315"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -153,11 +153,11 @@
     }
   ],
   "song": {
-    "artist": "System Of A Down",
-    "cover": "https://i.scdn.co/image/ab67616d00001e0207bc7d2a745636c356b4d0aa",
+    "artist": "ROSALÍA",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02b6d4e11d7348adfe385afae4",
     "playing": false,
-    "title": "Toxicity",
-    "url": "https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn"
+    "title": "LLYLM",
+    "url": "https://open.spotify.com/track/2SiAcexM2p1yX6joESbehd"
   },
   "updated": {
     "activity": "2026-12-27",
