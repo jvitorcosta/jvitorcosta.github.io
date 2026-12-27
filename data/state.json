@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "Michael Sembello",
-    "cover": "https://i.scdn.co/image/ab67616d00001e020946d11271fa6083bc8ea769",
+    "artist": "Eric Clapton",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02195d2c01c72fc37c5bd58019",
     "playing": false,
-    "title": "Maniac - From \"Flashdance\"",
-    "url": "https://open.spotify.com/track/6kk07URPWTiRzULynSOVrs"
+    "title": "Old Love - Acoustic Live",
+    "url": "https://open.spotify.com/track/0XuDj6qH64RUAljehbd8O3"
   },
   "updated": {
-    "activity": "2026-12-26",
-    "anime": "2026-12-26",
+    "activity": "2026-12-27",
+    "anime": "2026-12-27",
     "book": "2026-12-14",
-    "film": "2026-12-26",
-    "repos": "2026-12-26",
-    "song": "2026-12-26"
+    "film": "2026-12-27",
+    "repos": "2026-12-27",
+    "song": "2026-12-27"
   }
 }
