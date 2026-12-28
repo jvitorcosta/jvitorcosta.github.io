@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sys
+import tomllib
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import date
@@ -43,6 +44,14 @@ def default_sources(token: str | None = None) -> dict[str, Callable[[], object]]
     return sources
 
 
+def _finish_dates(root: Path) -> dict[str, str]:
+    """Hand-written finish dates, by Goodreads book id."""
+    path = root / "data" / "books.toml"
+    if not path.exists():
+        return {}
+    return {book_id: str(day) for book_id, day in tomllib.loads(path.read_text(encoding="utf-8")).get("finished", {}).items()}
+
+
 def build(
     root: Path,
     sources: dict[str, Callable[[], object]] | None = None,
@@ -74,7 +83,18 @@ def build(
 
     song = refresh("song", sources["song"], state, Song, today)
     film = refresh("film", sources["film"], state, Film, today)
-    book = refresh("book", sources["book"], state, Book, today)
+    book_fetch = sources["book"]
+
+    def dated_book() -> Book:
+        """Goodreads gives no finish date: it is the day the build first saw the book, unless
+        data/books.toml says otherwise."""
+        found = book_fetch()
+        last = state.get("book") if isinstance(state.get("book"), dict) else {}
+        seen = last.get("date") if last.get("url") == found.url else ""
+        return replace(found, date=finish_dates.get(found.url.rsplit("/", 1)[-1]) or seen or today)
+
+    finish_dates = _finish_dates(root)
+    book = refresh("book", dated_book, state, Book, today)
     repo_fetch = sources["repos"]
     repos = refresh("repos", lambda: repo_fetch() or None, state, Repo, today) or []
     anime = refresh("anime", sources["anime"], state, Anime, today) if "anime" in sources else None

@@ -104,7 +104,7 @@ def _anime(p: Page, anime: Anime, updated: str = "") -> str:
         bar = f'<div class="hp"><i style="width:{round(100 * anime.episode / anime.episodes)}%"></i></div>'
     else:
         detail = p.t("ep", ep=anime.episode)
-    body = (f'<span class="k px">{p.t("anime_watching" if anime.watching else "finished")}</span>'
+    body = (f'<span class="k px">{p.t("anime_watching" if anime.watching else "watched")}</span>'
             f'<span class="t">{esc(clip(anime.title, 80))}</span>{detail}{bar}{p.updated(updated)}')
     inner = _thumb(anime.cover, tall=True) + f'<div class="body">{body}</div>'
     return f"<li>{_row(anime.url, inner)}{p.go('myanimelist')}</li>"
@@ -116,7 +116,12 @@ def _book(p: Page, book: Book, updated: str = "") -> str:
     if book.page is not None and book.pages:
         detail += " · " + p.t("page_of", page=book.page, pages=book.pages)
         bar = f'<div class="hp"><i style="width:{round(100 * book.page / book.pages)}%"></i></div>'
-    body = (f'<span class="k px">{p.t("finished" if book.finished else "reading")}</span>'
+    if book.rating:
+        n = f"{book.rating:g}"
+        detail += f' · <span aria-hidden="true">★</span> {p.both({"en": n, "pt": n.replace(".", ",")})}/5'
+    if book.date:
+        detail += " · " + p.date(book.date)
+    body = (f'<span class="k px">{p.t("read" if book.finished else "reading")}</span>'
             f'<span class="t">{esc(clip(book.title, 80))}</span>{detail}{bar}{p.updated(updated)}')
     inner = _thumb(book.cover, tall=True) + f'<div class="body">{body}</div>'
     return f"<li>{_row(book.url, inner)}{p.go('goodreads')}</li>"

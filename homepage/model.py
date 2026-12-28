@@ -36,6 +36,8 @@ class Book:
     page: int | None
     pages: int | None
     finished: bool = False
+    rating: float | None = None  # out of 5
+    date: str = ""  # ISO date I finished it
 
 
 @dataclass(frozen=True)

@@ -85,7 +85,10 @@ Goodreads closed its API, its profile and shelf pages answer scripts with an ant
 (an empty HTTP 202) and the shelf RSS is gone. So `fetch_book` reads the widget Goodreads offers
 for embedding on other sites (`/review/custom_widget/...`), asking for one book from the "read"
 shelf, newest finish date first. It keeps title, author, cover (asked at a larger size, `_SX318_`)
-and a link, and the row says FINISHED.
+a link and my star rating, and the row says READ.
+
+The widget has no finish date, and the review page needs a sign-in. The date shown is the day the
+build first saw the book; `data/books.toml` overrides it.
 
 - A book shows up once it is on "read" **with a finish date**.
 - The widget is cached by user, not by query, so the answer is checked to be the "read" shelf.
