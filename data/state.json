@@ -22,20 +22,20 @@
   "book": {
     "author": "David Goggins",
     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1536184191l/41721428._SX318_.jpg",
-    "finished": false,
-    "page": 210,
-    "pages": 366,
+    "finished": true,
+    "page": null,
+    "pages": null,
     "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
-    "url": "https://www.goodreads.com/book/show/41721428-can-t-hurt-me"
+    "url": "https://www.goodreads.com/book/show/41721428"
   },
   "film": {
-    "liked": true,
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-230-0-345-crop.jpg?v=f577c5b9e7",
-    "rating": 3.5,
-    "review": "Sei lá, meio corrido, esperava mais Atuações bem abaixo do segundo filme, A narrativa do segundo tbm foi bem melhor que nesse Algum dia ler o livro pra saber se foi uma crítica justa",
-    "title": "Dune: Part Three",
-    "url": "https://letterboxd.com/zubu/film/dune-part-three/",
-    "watched": "2026-12-20",
+    "liked": false,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-230-0-345-crop.jpg?v=200498b411",
+    "rating": 3.0,
+    "review": "entretenimento pra pagar boleto da marvel e vender boneco",
+    "title": "Avengers: Doomsday",
+    "url": "https://letterboxd.com/zubu/film/avengers-doomsday/",
+    "watched": "2026-12-28",
     "year": "2026"
   },
   "repos": [
@@ -153,16 +153,16 @@
     }
   ],
   "song": {
-    "artist": "Sabrina Carpenter",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02fd8d7a8d96871e791cb1f626",
-    "playing": false,
-    "title": "Please Please Please",
-    "url": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj"
+    "artist": "F4",
+    "cover": "https://i.scdn.co/image/ab67616d00001e029582b65e6d6f686a5c6d2a7c",
+    "playing": true,
+    "title": "煙火的季節",
+    "url": "https://open.spotify.com/track/5W0vkOs581fREbiwofwJcL"
   },
   "updated": {
     "activity": "2026-12-28",
     "anime": "2026-12-28",
-    "book": "2026-12-14",
+    "book": "2026-12-28",
     "film": "2026-12-28",
     "repos": "2026-12-28",
     "song": "2026-12-28"
