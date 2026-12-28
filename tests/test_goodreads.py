@@ -18,6 +18,7 @@ def test_reads_the_last_finished_book():
     assert book.title == "Can't Hurt Me: Master Your Mind and Defy the Odds"
     assert book.author == "David Goggins"
     assert book.finished and book.page is None and book.pages is None
+    assert book.rating == 4.5
     assert book.cover.endswith("41721428._SX318_.jpg")
     assert book.url == "https://www.goodreads.com/book/show/41721428"
 

@@ -1,3 +1,4 @@
+from dataclasses import replace
 import json
 import re
 import shutil
@@ -288,3 +289,20 @@ def test_build_writes_one_page_per_blog_post(site):
 def test_build_without_posts_writes_no_blog_folder(site):
     build(site, sources(), get=fake_get)
     assert not (site / "blog").exists()
+
+
+def test_finished_book_keeps_the_day_it_was_first_seen(site):
+    done = replace(BOOK, page=None, pages=None, finished=True, rating=4.5)
+    state = site / "data" / "state.json"
+    build(site, sources(book=lambda: done), get=fake_get, today="2026-12-01")
+    build(site, sources(book=lambda: done), get=fake_get, today="2026-12-09")
+    assert load_state(state)["book"]["date"] == "2026-12-01"
+    html = (site / "index.html").read_text(encoding="utf-8")
+    assert "READ" in html and "4,5" in html
+
+
+def test_hand_written_finish_date_wins(site):
+    done = replace(BOOK, finished=True, url="https://www.goodreads.com/book/show/7")
+    (site / "data" / "books.toml").write_text('[finished]\n"7" = 2026-11-30\n', encoding="utf-8")
+    build(site, sources(book=lambda: done), get=fake_get, today="2026-12-09")
+    assert load_state(site / "data" / "state.json")["book"]["date"] == "2026-11-30"

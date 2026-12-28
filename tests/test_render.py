@@ -327,7 +327,7 @@ def test_finished_anime_shows_my_score(tmp_path):
     anime = Anime("Death Note", "", "https://myanimelist.net/anime/1535", False, 37, 37, 9, "2026-11-07")
     html = render(tmp_path, lv=live(anime=anime))
     row = html[html.index(anime.url) - 30:html.index("Can&#x27;t Hurt Me")]
-    assert '<span lang="en">FINISHED</span>' in row and "9/10" in row
+    assert '<span lang="en">WATCHED</span>' in row and "9/10" in row
     assert 'class="hp"' not in row and "ep 37" not in row
 
 

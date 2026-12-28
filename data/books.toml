@@ -1,0 +1,5 @@
+# Goodreads gives the site no finish date, so a book is dated the day the build first saw it on
+# "read" (within 4 hours of marking it). Add a line here only when that day is wrong.
+# The key is the number in the book's Goodreads address.
+[finished]
+"41721428" = 2026-12-25
