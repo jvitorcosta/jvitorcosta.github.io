@@ -22,9 +22,11 @@
   "book": {
     "author": "David Goggins",
     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1536184191l/41721428._SX318_.jpg",
+    "date": "2026-12-25",
     "finished": true,
     "page": null,
     "pages": null,
+    "rating": null,
     "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
     "url": "https://www.goodreads.com/book/show/41721428"
   },
@@ -153,11 +155,11 @@
     }
   ],
   "song": {
-    "artist": "F4",
-    "cover": "https://i.scdn.co/image/ab67616d00001e029582b65e6d6f686a5c6d2a7c",
-    "playing": true,
-    "title": "煙火的季節",
-    "url": "https://open.spotify.com/track/5W0vkOs581fREbiwofwJcL"
+    "artist": "Hebe Tien",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02dec58642f9012e59b7da14ad",
+    "playing": false,
+    "title": "還是要幸福",
+    "url": "https://open.spotify.com/track/71kOdzwgRzQ5jRNaWzJBHA"
   },
   "updated": {
     "activity": "2026-12-28",
