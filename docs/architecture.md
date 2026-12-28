@@ -47,8 +47,7 @@ never break it. The only dev dependency is pytest.
    - A saved value that no longer fits its dataclass (an old format, a hand edit) is dropped with a
      warning instead of failing.
 
-   Book has one special case: when the Goodreads profile loads but lists nothing on the
-   currently-reading shelf, the last book is kept and marked finished. Activity comes from Strava
+   Activity comes from Strava
    only when the Strava secrets are set; otherwise, or until Strava first answers, it is the
    hand-written row in `data/activity.toml`.
 4. **Download the pictures.** Every remote cover, poster and tile picture goes through

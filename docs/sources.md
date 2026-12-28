@@ -23,7 +23,7 @@ What all of them share:
 | Song | Spotify, via my own small server | `spotify-now-playing-ashen-two.vercel.app/api/now-playing.json` | none (the server holds the Spotify login) | `spotify.py` |
 | Film | Letterboxd | `letterboxd.com/zubu/rss/` | none, public RSS | `letterboxd.py` |
 | Anime | MyAnimeList | `myanimelist.net/animelist/yulong17/load.json?status=7&order=5` | none, public list | `myanimelist.py` |
-| Book | Goodreads | my public profile page | none | `goodreads.py` |
+| Book | Goodreads | the embeddable "my books" widget | none | `goodreads.py` |
 | Activity | Strava | Strava API v3 | OAuth refresh token, repo secrets | `strava.py` |
 | Projects | GitHub | REST API `users/jvitorcosta/repos` | the workflow's `GITHUB_TOKEN` | `github.py` |
 
@@ -81,20 +81,17 @@ turns red.
 
 ## Book: Goodreads
 
-Goodreads closed its API, so `fetch_book` reads my public profile page. It takes the first book
-under "Currently Reading" and keeps title, author, cover (asked at a larger size, `_SX318_`), link
-and "page X of Y" progress when the page shows it.
+Goodreads closed its API, its profile and shelf pages answer scripts with an anti-bot challenge
+(an empty HTTP 202) and the shelf RSS is gone. So `fetch_book` reads the widget Goodreads offers
+for embedding on other sites (`/review/custom_widget/...`), asking for one book from the "read"
+shelf, newest finish date first. It keeps title, author, cover (asked at a larger size, `_SX318_`)
+and a link, and the row says FINISHED.
 
-It tells two kinds of empty apart:
-
-- The profile loaded (its name heading is there) but the currently-reading block is gone: I
-  finished the book. It raises `NothingReading`, and the build keeps the last book marked
-  FINISHED, without progress.
-- The page doesn't look like a profile any more (Goodreads changed it, or sent a login or error
-  page): it raises a plain error, so the last value is kept and the alert fires after a week.
-
-This is the most fragile source, because any change to Goodreads' HTML can break it. The
-fixtures in `tests/fixtures/goodreads-*.html` are real saved pages.
+- A book shows up once it is on "read" **with a finish date**.
+- The widget is cached by user, not by query, so the answer is checked to be the "read" shelf.
+  Anything else (empty, an error page, another shelf) keeps the last book and warns, and the alert
+  fires after a week.
+- The widget has no page progress, so there is no "currently reading" row.
 
 ## Activity: Strava
 

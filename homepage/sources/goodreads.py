@@ -1,3 +1,5 @@
+"""The last book I finished, from Goodreads' embeddable "my books" widget."""
+
 from __future__ import annotations
 
 import html
@@ -8,47 +10,42 @@ from homepage import http
 from homepage.model import Book
 
 GOODREADS = "https://www.goodreads.com"
-GOODREADS_PROFILE = f"{GOODREADS}/user/show/185113793-vitor-pinheiro"
-NO_BOOK = "no currently-reading book on the profile page"
-# Only on a real profile page: tells "he finished the book" apart from "the page changed".
-PROFILE_MARKER = 'id="profileNameTopHeading"'
-
-
-class NothingReading(ValueError):
-    """The profile loaded but lists no currently-reading book."""
+# The profile and shelf pages answer scripts with an anti-bot challenge (an empty HTTP 202) and
+# the shelf RSS is gone. This widget is what Goodreads offers for embedding on other sites.
+GOODREADS_WIDGET = (
+    f"{GOODREADS}/review/custom_widget/185113793.Books?shelf=read&sort=date_read&order=d"
+    "&num_books=1&show_author=1&show_cover=1&show_title=1&show_rating=0&show_review=0"
+)
+NO_BOOK = "no finished book in the Goodreads widget"
 
 
 def _text(raw: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
 
 
-def fetch_book(profile_url: str = GOODREADS_PROFILE, get: Callable[..., bytes] = http.get) -> Book | None:
-    page = get(profile_url).decode("utf-8", errors="replace")
-    start = page.find('id="currentlyReadingReviews"')
-    if start < 0:
-        raise (NothingReading if PROFILE_MARKER in page else ValueError)(NO_BOOK)
-    block = page[start:]
-    # Only the first entry: stop at the next one so its progress is never read.
-    first = block.find('class="Updates')
-    if first < 0:
-        raise ValueError(NO_BOOK)
-    entry = block[first + 1 :]
-    second = entry.find('class="Updates')
-    entry = block[first:] if second < 0 else entry[:second]
-
-    title = re.search(r'<a[^>]*class="bookTitle"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', entry, re.S)
-    if not title:
-        title = re.search(r'<a[^>]*href="([^"]+)"[^>]*class="bookTitle"[^>]*>(.*?)</a>', entry, re.S)
+def fetch_book(widget_url: str = GOODREADS_WIDGET, get: Callable[..., bytes] = http.get) -> Book:
+    script = get(widget_url).decode("utf-8", errors="replace")
+    # The widget is JavaScript holding the HTML in one string: undo its escapes.
+    page = re.sub(r"\\(.)", lambda m: "\n" if m.group(1) == "n" else m.group(1), script)
+    # Goodreads caches the widget by user, not by query, so check which shelf actually came back.
+    if "?shelf=read&" not in page:
+        raise ValueError(f"{NO_BOOK} (empty answer, or another shelf)")
+    entries = page.split('class="gr_custom_each_container_')
+    entry = entries[1] if len(entries) > 1 else ""
+    title = re.search(r'class="gr_custom_title_[^"]*">\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', entry, re.S)
     if not title:
         raise ValueError(NO_BOOK)
-    author = re.search(r'<a[^>]*class="authorName"[^>]*>(.*?)</a>', entry, re.S)
-    cover = re.search(r'class="firstcol".*?<img[^>]*\ssrc="([^"]+)"', entry, re.S)
-    progress = re.search(r"\(page (\d+) of (\d+)\)", entry)
+    author = re.search(r'class="gr_custom_author_[^"]*">.*?<a[^>]*>(.*?)</a>', entry, re.S)
+    cover = re.search(r'<img[^>]*\ssrc="([^"]+/books/[^"]+)"', entry)
+    src = html.unescape(cover.group(1)) if cover else ""
+    book_id = re.search(r"/(\d+)\._S[XY]\d+_\.", src)
+    review = html.unescape(title.group(1)).split("?")[0]
     return Book(
         title=_text(title.group(2)),
         author=_text(author.group(1)) if author else "",
-        cover=html.unescape(cover.group(1)).replace("._SX98_.", "._SX318_.") if cover else "",
-        url=GOODREADS + html.unescape(title.group(1)),
-        page=int(progress.group(1)) if progress else None,
-        pages=int(progress.group(2)) if progress else None,
+        cover=re.sub(r"\._S[XY]\d+_\.", "._SX318_.", src),
+        url=f"{GOODREADS}/book/show/{book_id.group(1)}" if book_id else review,
+        page=None,
+        pages=None,
+        finished=True,
     )
