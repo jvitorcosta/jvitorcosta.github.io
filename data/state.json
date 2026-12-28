@@ -153,18 +153,18 @@
     }
   ],
   "song": {
-    "artist": "ROSALÍA",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02b6d4e11d7348adfe385afae4",
+    "artist": "Sabrina Carpenter",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02fd8d7a8d96871e791cb1f626",
     "playing": false,
-    "title": "LLYLM",
-    "url": "https://open.spotify.com/track/2SiAcexM2p1yX6joESbehd"
+    "title": "Please Please Please",
+    "url": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj"
   },
   "updated": {
-    "activity": "2026-12-27",
-    "anime": "2026-12-27",
+    "activity": "2026-12-28",
+    "anime": "2026-12-28",
     "book": "2026-12-14",
-    "film": "2026-12-27",
-    "repos": "2026-12-27",
-    "song": "2026-12-27"
+    "film": "2026-12-28",
+    "repos": "2026-12-28",
+    "song": "2026-12-28"
   }
 }
