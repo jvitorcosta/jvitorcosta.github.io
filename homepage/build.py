@@ -14,10 +14,10 @@ from homepage.blog import load_posts
 from homepage.content import load_content
 from homepage.images import cache_image, prune
 from homepage.knowledge import build_knowledge, write_knowledge
-from homepage.model import Activity, Anime, Book, Film, LiveData, Repo, Song, from_dict
+from homepage.model import Activity, Anime, Book, Film, LiveData, Repo, Song
 from homepage.render import render_404, render_blog_feed, render_blog_index, render_blog_post, render_blog_sitemap, render_home
 from homepage.sources.github import fetch_repos
-from homepage.sources.goodreads import NothingReading, fetch_book
+from homepage.sources.goodreads import fetch_book
 from homepage.sources.letterboxd import fetch_film
 from homepage.sources.myanimelist import fetch_anime
 from homepage.sources.spotify import fetch_song
@@ -74,19 +74,7 @@ def build(
 
     song = refresh("song", sources["song"], state, Song, today)
     film = refresh("film", sources["film"], state, Film, today)
-    book_fetch = sources["book"]
-
-    def book_or_finished() -> Book:
-        """A book that left the currently-reading shelf was finished: keep it, without progress."""
-        try:
-            return book_fetch()
-        except NothingReading:
-            if not isinstance(state.get("book"), dict):
-                raise
-            last = from_dict(Book, state["book"])
-            return replace(last, page=None, pages=None, finished=True)
-
-    book = refresh("book", book_or_finished, state, Book, today)
+    book = refresh("book", sources["book"], state, Book, today)
     repo_fetch = sources["repos"]
     repos = refresh("repos", lambda: repo_fetch() or None, state, Repo, today) or []
     anime = refresh("anime", sources["anime"], state, Anime, today) if "anime" in sources else None
