@@ -26,7 +26,7 @@
     "finished": true,
     "page": null,
     "pages": null,
-    "rating": null,
+    "rating": 4.5,
     "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
     "url": "https://www.goodreads.com/book/show/41721428"
   },
@@ -155,18 +155,18 @@
     }
   ],
   "song": {
-    "artist": "Hebe Tien",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02dec58642f9012e59b7da14ad",
+    "artist": "Victor & Leo",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f837b364ac37809bdb656d3b",
     "playing": false,
-    "title": "還是要幸福",
-    "url": "https://open.spotify.com/track/71kOdzwgRzQ5jRNaWzJBHA"
+    "title": "Chuva De Bruxaria - Ao Vivo",
+    "url": "https://open.spotify.com/track/7Df5DKdSy5dTt76MIsKgwA"
   },
   "updated": {
-    "activity": "2026-12-28",
-    "anime": "2026-12-28",
-    "book": "2026-12-28",
-    "film": "2026-12-28",
-    "repos": "2026-12-28",
-    "song": "2026-12-28"
+    "activity": "2026-12-29",
+    "anime": "2026-12-29",
+    "book": "2026-12-29",
+    "film": "2026-12-29",
+    "repos": "2026-12-29",
+    "song": "2026-12-29"
   }
 }
