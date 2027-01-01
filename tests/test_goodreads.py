@@ -31,3 +31,29 @@ def test_reads_the_last_finished_book():
 def test_anything_but_the_read_shelf_is_a_failure(body):
     with pytest.raises(ValueError, match="no finished book"):
         goodreads.fetch_book(get=_get(body))
+
+
+UPDATES = (Path(__file__).parent / "fixtures" / "goodreads-updates.html").read_bytes()
+
+
+def test_reads_the_book_in_progress():
+    book = goodreads.fetch_progress("2027-01-02", get=_get(UPDATES))
+    assert (book.title, book.author, book.percent) == ("Jurassic Park", "Michael Crichton", 26)
+    assert book.date == "2026-12-31" and not book.finished
+    assert book.url == "https://www.goodreads.com/book/show/40604658"
+    assert book.cover.endswith("40604658._SX318_.jpg")
+
+
+def test_reads_progress_logged_by_page():
+    body = UPDATES.replace(b"is 26% done with", b"is on page 110 of 466 of")
+    book = goodreads.fetch_progress("2027-01-02", get=_get(body))
+    assert (book.page, book.pages, book.percent) == (110, 466, None)
+
+
+def test_no_progress_update_in_the_widget():
+    assert goodreads.fetch_progress("2027-01-02", get=_get(UPDATES.replace(b"done with", b"into"))) is None
+
+
+def test_anything_but_the_updates_widget_is_an_error():
+    with pytest.raises(ValueError):
+        goodreads.fetch_progress("2027-01-02", get=_get(b""))

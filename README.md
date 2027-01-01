@@ -9,7 +9,7 @@ My corner of the internet: who I am, what I'm listening to, watching and reading
 ## What's on the page
 
 - **Favorites:** the projects I'm proudest of, as tiles, each linking to its blog post or its repo.
-- **Lately:** the last song on Spotify, film on Letterboxd, anime on MyAnimeList, book on Goodreads and activity on Strava, refreshed every 4 hours.
+- **Lately:** the last song on Spotify, film on Letterboxd, anime on MyAnimeList, book on Goodreads (with my progress bar while I am reading one) and activity on Strava, refreshed every 4 hours.
 - **Projects:** my other public GitHub repos, a few pinned first, pulled from the GitHub API.
 - **Experience:** a one-line summary and the roles I've had.
 

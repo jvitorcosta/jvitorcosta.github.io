@@ -60,7 +60,7 @@ def test_build_writes_index_and_state(site):
     html = index.read_text(encoding="utf-8")
     assert "Hope" in html and "Can&#x27;t Hurt Me" in html or "Hurt Me" in html
     state = load_state(site / "data" / "state.json")
-    assert set(state) == {"song", "film", "book", "repos", "updated"}
+    assert set(state) == {"song", "film", "book", "repos", "updated", "finished"}
     assert (site / "assets" / "live").is_dir()
 
 
@@ -306,3 +306,35 @@ def test_hand_written_finish_date_wins(site):
     (site / "data" / "books.toml").write_text('[finished]\n"7" = 2026-11-30\n', encoding="utf-8")
     build(site, sources(book=lambda: done), get=fake_get, today="2026-12-09")
     assert load_state(site / "data" / "state.json")["book"]["date"] == "2026-11-30"
+
+
+DONE = replace(BOOK, page=None, pages=None, finished=True, date="")
+NOW = Book("Jurassic Park", "Michael Crichton", COVER, "https://www.goodreads.com/book/show/2", None, None,
+           percent=26, date="2026-12-05")
+
+
+def _shown(site, progress, today):
+    build(site, sources(book=lambda: DONE, progress=progress), get=fake_get, today=today)
+    return load_state(site / "data" / "state.json")["book"]
+
+
+def test_book_in_progress_replaces_the_finished_one(site):
+    _shown(site, lambda: None, "2026-12-01")
+    assert _shown(site, lambda: NOW, "2026-12-05")["title"] == "Jurassic Park"
+    html = (site / "index.html").read_text(encoding="utf-8")
+    assert "READING" in html and "26%" in html and "width:26%" in html
+
+
+def test_progress_is_kept_when_it_drops_off_the_widget(site):
+    _shown(site, lambda: None, "2026-12-01")
+    _shown(site, lambda: NOW, "2026-12-05")
+    assert _shown(site, lambda: None, "2026-12-09")["percent"] == 26
+    assert _shown(site, boom, "2026-12-10")["percent"] == 26
+
+
+def test_done_or_older_progress_leaves_the_finished_book_and_its_date(site):
+    _shown(site, lambda: None, "2026-12-01")
+    _shown(site, lambda: NOW, "2026-12-05")
+    for over in (replace(NOW, percent=100), replace(NOW, date="2026-11-30"), replace(NOW, url=DONE.url)):
+        shown = _shown(site, lambda: over, "2026-12-09")
+        assert shown["finished"] and shown["date"] == "2026-12-01"

@@ -37,7 +37,8 @@ class Book:
     pages: int | None
     finished: bool = False
     rating: float | None = None  # out of 5
-    date: str = ""  # ISO date I finished it
+    date: str = ""  # ISO date I finished it, or of the last progress update
+    percent: int | None = None  # progress logged as a percentage instead of a page
 
 
 @dataclass(frozen=True)
