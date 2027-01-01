@@ -1,13 +1,13 @@
 {
   "activity": {
-    "date": "2026-12-27",
+    "date": "2026-12-31",
     "detail": "",
     "distance_km": null,
     "emoji": "🏋️",
-    "moving_min": 61,
+    "moving_min": 64,
     "sport": "WeightTraining",
     "title": "Afternoon Weight Training",
-    "url": "https://www.strava.com/activities/21490955315"
+    "url": "https://www.strava.com/activities/21538446829"
   },
   "anime": {
     "cover": "https://cdn.myanimelist.net/r/192x272/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81",
@@ -20,15 +20,16 @@
     "watching": false
   },
   "book": {
-    "author": "David Goggins",
-    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1536184191l/41721428._SX318_.jpg",
-    "date": "2026-12-25",
-    "finished": true,
+    "author": "Michael Crichton",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1529604411l/40604658._SX318_.jpg",
+    "date": "2026-12-31",
+    "finished": false,
     "page": null,
     "pages": null,
-    "rating": 4.5,
-    "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
-    "url": "https://www.goodreads.com/book/show/41721428"
+    "percent": 26,
+    "rating": null,
+    "title": "Jurassic Park",
+    "url": "https://www.goodreads.com/book/show/40604658"
   },
   "film": {
     "liked": true,
@@ -39,6 +40,30 @@
     "url": "https://letterboxd.com/zubu/film/togo/",
     "watched": "2026-12-31",
     "year": "2019"
+  },
+  "finished": {
+    "author": "David Goggins",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1536184191l/41721428._SX318_.jpg",
+    "date": "2026-12-25",
+    "finished": true,
+    "page": null,
+    "pages": null,
+    "percent": null,
+    "rating": 4.5,
+    "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
+    "url": "https://www.goodreads.com/book/show/41721428"
+  },
+  "reading": {
+    "author": "Michael Crichton",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1529604411l/40604658._SX318_.jpg",
+    "date": "2026-12-31",
+    "finished": false,
+    "page": null,
+    "pages": null,
+    "percent": 26,
+    "rating": null,
+    "title": "Jurassic Park",
+    "url": "https://www.goodreads.com/book/show/40604658"
   },
   "repos": [
     {
@@ -155,18 +180,18 @@
     }
   ],
   "song": {
-    "artist": "Sade",
-    "cover": "https://i.scdn.co/image/ab67616d00001e025e25e034e25258b356774c79",
-    "playing": true,
-    "title": "Is It a Crime",
-    "url": "https://open.spotify.com/track/1SvET7grrtsHT0CkyJjJcZ"
+    "artist": "Leon Thomas",
+    "cover": "https://i.scdn.co/image/ab67616d00001e027fc4fb3453f841652d2e4814",
+    "playing": false,
+    "title": "MUTT",
+    "url": "https://open.spotify.com/track/2uvE4L5ZsYKpv8hbK4TIOt"
   },
   "updated": {
-    "activity": "2026-12-31",
-    "anime": "2026-12-31",
-    "book": "2026-12-31",
-    "film": "2026-12-31",
-    "repos": "2026-12-31",
-    "song": "2026-12-31"
+    "activity": "2027-01-01",
+    "anime": "2027-01-01",
+    "book": "2027-01-01",
+    "film": "2027-01-01",
+    "repos": "2027-01-01",
+    "song": "2027-01-01"
   }
 }
