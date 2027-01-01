@@ -110,12 +110,19 @@ def _anime(p: Page, anime: Anime, updated: str = "") -> str:
     return f"<li>{_row(anime.url, inner)}{p.go('myanimelist')}</li>"
 
 
+def _bar(percent: int) -> str:
+    return f'<div class="hp"><i style="width:{percent}%"></i></div>'
+
+
 def _book(p: Page, book: Book, updated: str = "") -> str:
     detail = esc(book.author)
     bar = ""
     if book.page is not None and book.pages:
         detail += " · " + p.t("page_of", page=book.page, pages=book.pages)
-        bar = f'<div class="hp"><i style="width:{round(100 * book.page / book.pages)}%"></i></div>'
+        bar = _bar(round(100 * book.page / book.pages))
+    elif book.percent is not None:
+        detail += f" · {book.percent}%"
+        bar = _bar(book.percent)
     if book.rating:
         n = f"{book.rating:g}"
         detail += f' · <span aria-hidden="true">★</span> {p.both({"en": n, "pt": n.replace(".", ",")})}/5'

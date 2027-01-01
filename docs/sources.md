@@ -23,7 +23,7 @@ What all of them share:
 | Song | Spotify, via my own small server | `spotify-now-playing-ashen-two.vercel.app/api/now-playing.json` | none (the server holds the Spotify login) | `spotify.py` |
 | Film | Letterboxd | `letterboxd.com/zubu/rss/` | none, public RSS | `letterboxd.py` |
 | Anime | MyAnimeList | `myanimelist.net/animelist/yulong17/load.json?status=7&order=5` | none, public list | `myanimelist.py` |
-| Book | Goodreads | the embeddable "my books" widget | none | `goodreads.py` |
+| Book | Goodreads | the embeddable "my books" and "updates" widgets | none | `goodreads.py` |
 | Activity | Strava | Strava API v3 | OAuth refresh token, repo secrets | `strava.py` |
 | Projects | GitHub | REST API `users/jvitorcosta/repos` | the workflow's `GITHUB_TOKEN` | `github.py` |
 
@@ -95,6 +95,10 @@ build first saw the book; `data/books.toml` overrides it.
   Anything else (empty, an error page, another shelf) keeps the last book and warns, and the alert
   fires after a week.
 - The widget has no page progress, so there is no "currently reading" row.
+- Reading progress comes from `/widgets/user_update_widget` (`fetch_progress`): the newest
+  "is N% done with" or "is on page N of M of" update. It replaces the finished book while it is
+  newer than the finish date and below 100%. Older updates drop off the widget, so the last one
+  seen is kept in `data/state.json` under `reading`.
 
 ## Activity: Strava
 

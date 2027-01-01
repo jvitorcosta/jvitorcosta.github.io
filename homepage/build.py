@@ -15,10 +15,10 @@ from homepage.blog import load_posts
 from homepage.content import load_content
 from homepage.images import cache_image, prune
 from homepage.knowledge import build_knowledge, write_knowledge
-from homepage.model import Activity, Anime, Book, Film, LiveData, Repo, Song
+from homepage.model import Activity, Anime, Book, Film, LiveData, Repo, Song, from_dict, to_dict
 from homepage.render import render_404, render_blog_feed, render_blog_index, render_blog_post, render_blog_sitemap, render_home
 from homepage.sources.github import fetch_repos
-from homepage.sources.goodreads import fetch_book
+from homepage.sources.goodreads import fetch_book, fetch_progress
 from homepage.sources.letterboxd import fetch_film
 from homepage.sources.myanimelist import fetch_anime
 from homepage.sources.spotify import fetch_song
@@ -33,6 +33,7 @@ def default_sources(token: str | None = None) -> dict[str, Callable[[], object]]
         "song": fetch_song,
         "film": fetch_film,
         "book": fetch_book,
+        "progress": lambda: fetch_progress(date.today().isoformat()),
         "anime": fetch_anime,
         "repos": lambda: fetch_repos(token=token),
     }
@@ -50,6 +51,31 @@ def _finish_dates(root: Path) -> dict[str, str]:
     if not path.exists():
         return {}
     return {book_id: str(day) for book_id, day in tomllib.loads(path.read_text(encoding="utf-8")).get("finished", {}).items()}
+
+
+def _stored_book(state: dict, key: str) -> Book | None:
+    try:
+        return from_dict(Book, state[key])
+    except Exception:  # missing, or not a book
+        return None
+
+
+def _reading(state: dict, fetch: Callable[[], Book | None] | None, finished: Book) -> Book | None:
+    """The book in progress, if it is more current than the last finished one. The widget only
+    holds recent updates, so the last one seen is kept in the state."""
+    try:
+        found = fetch() if fetch else None
+    except Exception as exc:  # a failing source must never fail the job
+        print(f"::warning::reading progress not updated: {exc}", file=sys.stderr)
+        found = None
+    if found:
+        state["reading"] = to_dict(found)
+    book = found or _stored_book(state, "reading")
+    if not book or book.url == finished.url or book.date < finished.date or book.percent == 100:
+        return None
+    if book.pages and book.page == book.pages:
+        return None
+    return book
 
 
 def build(
@@ -89,9 +115,12 @@ def build(
         """Goodreads gives no finish date: it is the day the build first saw the book, unless
         data/books.toml says otherwise."""
         found = book_fetch()
-        last = state.get("book") if isinstance(state.get("book"), dict) else {}
-        seen = last.get("date") if last.get("url") == found.url else ""
-        return replace(found, date=finish_dates.get(found.url.rsplit("/", 1)[-1]) or seen or today)
+        # "book" is what the page shows, which may be the one in progress: remember both.
+        seen = next((b.date for key in ("finished", "book") if (b := _stored_book(state, key))
+                     and b.url == found.url), "")
+        finished = replace(found, date=finish_dates.get(found.url.rsplit("/", 1)[-1]) or seen or today)
+        state["finished"] = to_dict(finished)
+        return _reading(state, sources.get("progress"), finished) or finished
 
     finish_dates = _finish_dates(root)
     book = refresh("book", dated_book, state, Book, today)
