@@ -180,11 +180,11 @@
     }
   ],
   "song": {
-    "artist": "Led Zeppelin",
-    "cover": "https://i.scdn.co/image/ab67616d00001e026f2f499c1df1f210c9b34b32",
-    "playing": true,
-    "title": "I Can't Quit You Baby - 1990 Remaster",
-    "url": "https://open.spotify.com/track/62QInSlXQI11BR9ycVWjd6"
+    "artist": "Elton John",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02eb11e2abccdca41f39ad3b89",
+    "playing": false,
+    "title": "I'm Still Standing",
+    "url": "https://open.spotify.com/track/1jDJFeK9x3OZboIAHsY9k2"
   },
   "updated": {
     "activity": "2027-01-02",
